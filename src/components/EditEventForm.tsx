@@ -4,6 +4,7 @@ import { useActionState, useState } from "react";
 import dynamic from "next/dynamic";
 import { updateEvent, type FormState } from "@/app/actions";
 import type { Event } from "@/db/schema";
+import ShortLinkField from "./ShortLinkField";
 
 const MapPicker = dynamic(() => import("./MapPicker"), {
   ssr: false,
@@ -131,6 +132,12 @@ export default function EditEventForm({
           className="field mt-2"
         />
       </div>
+
+      <ShortLinkField
+        id="e-shortLink"
+        defaultValue={event.shortLink}
+        hint="Changing or clearing it stops the old custom link from working. Your original link always works."
+      />
 
       {state.error && (
         <p className="border-2 border-pink bg-pink/10 px-3 py-2 text-sm font-medium">

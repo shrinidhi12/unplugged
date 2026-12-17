@@ -13,6 +13,9 @@ export const rsvpStatus = pgEnum("rsvp_status", ["going", "cant"]);
 
 export const events = pgTable("events", {
   id: text("id").primaryKey(), // public slug (short, unguessable-ish)
+  // Optional host-chosen address at the site root, e.g. "super" for
+  // unplugg.me/super. Lowercase; see src/lib/shortlink.ts.
+  shortLink: text("short_link").unique(),
   // SHA-256 hex of the host's secret manage token; the token itself only lives
   // in the host's email. (The column keeps its old name from when it held the
   // plaintext token.)

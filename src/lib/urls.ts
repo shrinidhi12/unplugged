@@ -9,6 +9,11 @@ export function splashUrl(slug: string): string {
   return `${baseUrl()}/e/${slug}`;
 }
 
+/** The link hosts share: their custom short link if they picked one. */
+export function shareUrl(event: { id: string; shortLink: string | null }): string {
+  return event.shortLink ? `${baseUrl()}/${event.shortLink}` : splashUrl(event.id);
+}
+
 export function manageUrl(slug: string, token: string): string {
   return `${baseUrl()}/e/${slug}/manage/${token}`;
 }

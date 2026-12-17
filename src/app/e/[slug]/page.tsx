@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { getEvent } from "@/lib/queries";
 import { formatEventDate, formatEventTime } from "@/lib/datetime";
 import { googleMapsLink } from "@/lib/maps";
-import { splashUrl } from "@/lib/urls";
+import { shareUrl } from "@/lib/urls";
 import { imageUrl } from "@/lib/images";
 import MapViewClient from "@/components/MapViewClient";
 import RsvpForm from "@/components/RsvpForm";
@@ -30,7 +30,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     openGraph: {
       title: event.title,
       description,
-      url: splashUrl(slug),
+      url: shareUrl(event),
       siteName: "Unplugg Me",
       type: "website",
     },

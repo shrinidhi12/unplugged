@@ -5,6 +5,7 @@ import dynamic from "next/dynamic";
 import Link from "next/link";
 import { createEvent, type FormState } from "@/app/actions";
 import ImagePicker from "./ImagePicker";
+import ShortLinkField from "./ShortLinkField";
 
 const MapPicker = dynamic(() => import("./MapPicker"), {
   ssr: false,
@@ -121,6 +122,8 @@ export default function CreateForm() {
           className="field mt-2"
         />
       </div>
+
+      <ShortLinkField id="shortLink" />
 
       <hr className="border-t-2 border-ink" />
 

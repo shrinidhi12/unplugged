@@ -4,7 +4,7 @@ import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { and, eq, gte, sql } from "drizzle-orm";
 import { getDb } from "@/db";
-import { events, rsvps } from "@/db/schema";
+import { events, rsvps, type Event } from "@/db/schema";
 import { newSlug, newEditToken, newGuestToken, newId } from "@/lib/slug";
 import { hashToken, tokenMatches } from "@/lib/tokens";
 import { getRsvpByToken } from "@/lib/queries";
@@ -22,6 +22,7 @@ import {
 import { MAX_SUGGESTION_LENGTH } from "@/lib/suggestions";
 import { readImage, saveImage } from "@/lib/images";
 import { getVenue } from "@/lib/venues";
+import { normalizeShortLink, shortLinkProblem } from "@/lib/shortlink";
 
 export type FormState = {
   error?: string;
@@ -49,6 +50,36 @@ function num(formData: FormData, key: string): number | null {
   return Number.isFinite(n) ? n : null;
 }
 
+// ---- Custom short links -----------------------------------------------------
+
+const LINK_TAKEN = "That custom link is taken. Try another.";
+
+/**
+ * The host's custom link from the form: null when left blank, or an error if
+ * it's malformed, reserved, or already used by another event.
+ */
+async function shortLinkValue(
+  formData: FormData,
+  eventId?: string
+): Promise<{ shortLink: string | null } | { error: string }> {
+  const shortLink = normalizeShortLink(str(formData, "shortLink"));
+  if (!shortLink) return { shortLink: null };
+  const problem = shortLinkProblem(shortLink);
+  if (problem) return { error: problem };
+  const [owner] = await getDb()
+    .select({ id: events.id })
+    .from(events)
+    .where(eq(events.shortLink, shortLink));
+  if (owner && owner.id !== eventId) return { error: LINK_TAKEN };
+  return { shortLink };
+}
+
+/** Two hosts racing for the same link: the unique index catches the loser. */
+function isLinkClash(err: unknown): boolean {
+  const e = err as { code?: string; constraint?: string; cause?: { code?: string } };
+  return (e?.code ?? e?.cause?.code) === "23505";
+}
+
 // ---- Create event -----------------------------------------------------------
 
 export async function createEvent(
@@ -69,6 +100,9 @@ export async function createEvent(
   if (!hostName) return { error: "Add your name." };
   if (!EMAIL_RE.test(hostEmail))
     return { error: "Add a real email — that's where your host link goes." };
+
+  const link = await shortLinkValue(formData);
+  if ("error" in link) return link;
 
   const image = await readImage(formData.get("image"));
   if (image && !image.ok) return { error: image.error };
@@ -94,27 +128,34 @@ export async function createEvent(
   const id = newSlug();
   const editToken = newEditToken();
   const imageKey = image ? await saveImage(id, image.bytes, image.ext) : null;
-  const [event] = await db
-    .insert(events)
-    .values({
-      id,
-      editTokenHash: hashToken(editToken),
-      title,
-      description: str(formData, "description") || null,
-      eventDate,
-      startTime: str(formData, "startTime") || null,
-      timezone,
-      locationName: str(formData, "locationName") || null,
-      address: str(formData, "address") || null,
-      lat: num(formData, "lat"),
-      lng: num(formData, "lng"),
-      imageKey,
-      hostName,
-      hostEmail,
-      showHostName: formData.get("showHostName") === "on",
-      allowContact: formData.get("allowContact") === "on",
-    })
-    .returning();
+  let event: Event;
+  try {
+    [event] = await db
+      .insert(events)
+      .values({
+        id,
+        shortLink: link.shortLink,
+        editTokenHash: hashToken(editToken),
+        title,
+        description: str(formData, "description") || null,
+        eventDate,
+        startTime: str(formData, "startTime") || null,
+        timezone,
+        locationName: str(formData, "locationName") || null,
+        address: str(formData, "address") || null,
+        lat: num(formData, "lat"),
+        lng: num(formData, "lng"),
+        imageKey,
+        hostName,
+        hostEmail,
+        showHostName: formData.get("showHostName") === "on",
+        allowContact: formData.get("allowContact") === "on",
+      })
+      .returning();
+  } catch (err) {
+    if (isLinkClash(err)) return { error: LINK_TAKEN };
+    throw err;
+  }
 
   // The plaintext token exists only here and in the host's email.
   await sendHostManageLink(event, editToken);
@@ -310,19 +351,28 @@ export async function updateEvent(
   if (!str(formData, "locationName"))
     return { error: "Add a location." };
 
-  await db
-    .update(events)
-    .set({
-      title,
-      description: str(formData, "description") || null,
-      eventDate,
-      startTime: str(formData, "startTime") || null,
-      locationName: str(formData, "locationName") || null,
-      address: str(formData, "address") || null,
-      lat: num(formData, "lat"),
-      lng: num(formData, "lng"),
-    })
-    .where(eq(events.id, slug));
+  const link = await shortLinkValue(formData, slug);
+  if ("error" in link) return link;
+
+  try {
+    await db
+      .update(events)
+      .set({
+        title,
+        shortLink: link.shortLink,
+        description: str(formData, "description") || null,
+        eventDate,
+        startTime: str(formData, "startTime") || null,
+        locationName: str(formData, "locationName") || null,
+        address: str(formData, "address") || null,
+        lat: num(formData, "lat"),
+        lng: num(formData, "lng"),
+      })
+      .where(eq(events.id, slug));
+  } catch (err) {
+    if (isLinkClash(err)) return { error: LINK_TAKEN };
+    throw err;
+  }
 
   revalidatePath(`/e/${slug}/manage/${token}`);
   revalidatePath(`/e/${slug}`);

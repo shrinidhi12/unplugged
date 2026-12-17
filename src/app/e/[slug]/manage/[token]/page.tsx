@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getEvent, getRsvps, headcount } from "@/lib/queries";
 import { formatEventDate, formatEventTime } from "@/lib/datetime";
-import { splashUrl } from "@/lib/urls";
+import { shareUrl } from "@/lib/urls";
 import { imageUrl } from "@/lib/images";
 import { tokenMatches } from "@/lib/tokens";
 import { removeRsvp, cancelEvent } from "@/app/actions";
@@ -37,7 +37,7 @@ export default async function ManagePage({ params, searchParams }: Props) {
 
   const date = formatEventDate(event);
   const time = formatEventTime(event);
-  const share = splashUrl(slug);
+  const share = shareUrl(event);
   const canceled = Boolean(event.canceledAt);
 
   return (

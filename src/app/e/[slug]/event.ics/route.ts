@@ -1,6 +1,6 @@
 import { buildEventIcs } from "@/lib/ics";
 import { getEvent } from "@/lib/queries";
-import { splashUrl } from "@/lib/urls";
+import { shareUrl } from "@/lib/urls";
 
 type Context = { params: Promise<{ slug: string }> };
 
@@ -15,7 +15,7 @@ export async function GET(_request: Request, { params }: Context) {
   const event = await getEvent(slug).catch(() => null);
   if (!event) return new Response("Event not found", { status: 404 });
 
-  const ics = buildEventIcs(event, splashUrl(slug));
+  const ics = buildEventIcs(event, shareUrl(event));
 
   return new Response(ics, {
     headers: {

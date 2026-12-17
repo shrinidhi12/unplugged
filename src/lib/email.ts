@@ -2,7 +2,7 @@ import { Resend } from "resend";
 import type { Event, Rsvp } from "@/db/schema";
 import { buildEventIcs } from "./ics";
 import { formatEventDate, formatEventTime } from "./datetime";
-import { manageUrl, replyUrl, splashUrl } from "./urls";
+import { manageUrl, replyUrl, shareUrl } from "./urls";
 
 const resend = process.env.RESEND_API_KEY
   ? new Resend(process.env.RESEND_API_KEY)
@@ -110,7 +110,7 @@ function changeLine(href: string): string {
  */
 export async function sendHostManageLink(event: Event, token: string) {
   const manage = manageUrl(event.id, token);
-  const splash = splashUrl(event.id);
+  const splash = shareUrl(event);
   const html = shell(
     `Your event is live: ${esc(event.title)}`,
     `<p>All set — <strong>${esc(event.title)}</strong> is on for ${whenLine(event)}.</p>
@@ -126,7 +126,7 @@ Invite people with this public link: ${splash}`;
 
 /** Emailed to a guest who RSVPs "going": confirmation + calendar invite. */
 export async function sendGuestConfirmation(event: Event, rsvp: Rsvp, token: string) {
-  const splash = splashUrl(event.id);
+  const splash = shareUrl(event);
   const ics = buildEventIcs(event, splash);
   const plus = rsvp.partySize > 1 ? ` (+${rsvp.partySize - 1})` : "";
   const contact = contactHost(event);
