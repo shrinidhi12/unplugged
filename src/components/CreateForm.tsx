@@ -5,6 +5,7 @@ import dynamic from "next/dynamic";
 import Link from "next/link";
 import { createEvent, type FormState } from "@/app/actions";
 import ImagePicker from "./ImagePicker";
+import PaymentFields from "./PaymentFields";
 import ShortLinkField from "./ShortLinkField";
 
 const MapPicker = dynamic(() => import("./MapPicker"), {
@@ -16,7 +17,7 @@ const MapPicker = dynamic(() => import("./MapPicker"), {
 
 const label = "block text-sm font-semibold mb-1";
 
-export default function CreateForm() {
+export default function CreateForm({ stripeAvailable }: { stripeAvailable: boolean }) {
   const [state, formAction, pending] = useActionState<FormState, FormData>(
     createEvent,
     {}
@@ -124,6 +125,8 @@ export default function CreateForm() {
       </div>
 
       <ShortLinkField id="shortLink" />
+
+      <PaymentFields stripeAvailable={stripeAvailable} />
 
       <hr className="border-t-2 border-ink" />
 

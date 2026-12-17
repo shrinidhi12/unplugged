@@ -36,6 +36,20 @@
       "when": 1791573997154,
       "tag": "0004_event_image",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1797547462605,
+      "tag": "0005_payments",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1797549432396,
+      "tag": "0006_short_links",
+      "breakpoints": true
     }
   ]
 }

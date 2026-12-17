@@ -11,6 +11,10 @@ import ShareLink from "@/components/ShareLink";
 import CopyEmails from "@/components/CopyEmails";
 import EditEventForm from "@/components/EditEventForm";
 import SuggestionBoxButton from "@/components/SuggestionBoxButton";
+import PaymentSettings from "@/components/PaymentSettings";
+import { formatUsd } from "@/lib/pricing";
+import { refreshHostAccount, stripeEnabled } from "@/lib/stripe";
+import type { StripeAccount } from "@/db/schema";
 import type { Rsvp } from "@/db/schema";
 
 export const metadata: Metadata = {
@@ -20,17 +24,18 @@ export const metadata: Metadata = {
 
 type Props = {
   params: Promise<{ slug: string; token: string }>;
-  searchParams: Promise<{ created?: string }>;
+  searchParams: Promise<{ created?: string; stripe?: string }>;
 };
 
 export default async function ManagePage({ params, searchParams }: Props) {
   const { slug, token } = await params;
-  const { created } = await searchParams;
+  const { created, stripe } = await searchParams;
 
   const event = await getEvent(slug).catch(() => null);
   if (!event || !tokenMatches(token, event.editTokenHash)) notFound();
 
-  const rsvps = await getRsvps(slug);
+  // Checkouts that were started but never paid aren't replies yet.
+  const rsvps = (await getRsvps(slug)).filter((r) => r.paymentStatus !== "pending");
   const going = rsvps.filter((r) => r.status === "going");
   const cant = rsvps.filter((r) => r.status === "cant");
   const counts = headcount(rsvps);
@@ -39,6 +44,24 @@ export default async function ManagePage({ params, searchParams }: Props) {
   const time = formatEventTime(event);
   const share = shareUrl(event);
   const canceled = Boolean(event.canceledAt);
+
+  const stripeAvailable = stripeEnabled();
+  const selling = Boolean(event.priceCents) && event.payCard && stripeAvailable;
+  const account = selling
+    ? await refreshHostAccount(event.hostEmail).catch(() => null)
+    : null;
+  const paid = rsvps.filter((r) => r.paymentStatus === "paid");
+  // Money by how guests said they'd pay. Card is confirmed by Stripe; Venmo
+  // and cash are only what guests promised.
+  const sum = (list: Rsvp[]) => list.reduce((n, r) => n + (r.amountCents ?? 0), 0);
+  const cardTotal = sum(paid.filter((r) => r.status === "going"));
+  const venmoTotal = sum(going.filter((r) => r.payMethod === "venmo"));
+  const cashTotal = sum(going.filter((r) => r.payMethod === "cash"));
+  const totals = [
+    cardTotal > 0 && `${formatUsd(cardTotal)} paid by card`,
+    venmoTotal > 0 && `${formatUsd(venmoTotal)} coming on Venmo`,
+    cashTotal > 0 && `${formatUsd(cashTotal)} in cash at the door`,
+  ].filter(Boolean);
 
   return (
     <main className="mx-auto w-full max-w-2xl flex-1 px-6 py-10">
@@ -117,6 +140,31 @@ export default async function ManagePage({ params, searchParams }: Props) {
       </section>
 
       {!canceled && (
+        <section className="card mb-8 space-y-4 p-5">
+          <h2 className="font-display text-xl">Payments</h2>
+          {selling && (
+            <StripeStatus
+              account={account}
+              connectHref={`/e/${slug}/manage/${token}/stripe`}
+              justReturned={stripe === "done"}
+            />
+          )}
+          {totals.length > 0 && (
+            <p className="text-sm">
+              <span className="font-semibold">{totals.join(" · ")}</span>
+              <span className="block text-ink-soft">
+                {cardTotal > 0 &&
+                  "Stripe pays card money out to your bank, and refunds are up to you, from your Stripe dashboard. "}
+                {venmoTotal > 0 &&
+                  "Venmo is on the honor system: check your Venmo to see who's actually paid."}
+              </span>
+            </p>
+          )}
+          <PaymentSettings event={event} token={token} stripeAvailable={stripeAvailable} />
+        </section>
+      )}
+
+      {!canceled && (
         <section className="card mb-8 p-5">
           <EditEventForm event={event} token={token} />
         </section>
@@ -131,6 +179,8 @@ export default async function ManagePage({ params, searchParams }: Props) {
             <p className="mt-2 text-sm text-ink-soft">
               This calls the event off and emails everyone who said they&apos;re
               coming. It can&apos;t be undone.
+              {paid.length > 0 &&
+                " Guests who paid aren't refunded automatically: refund them from your Stripe dashboard."}
             </p>
             <form action={cancelEvent} className="mt-3">
               <input type="hidden" name="slug" value={slug} />
@@ -171,6 +221,19 @@ function GuestRow({
           {r.status === "cant" && (
             <span className="text-xs text-ink-soft"> · can&apos;t make it</span>
           )}
+          {r.amountCents && (r.paymentStatus === "paid" || r.status === "going") && (
+            <span
+              className={`ml-2 border px-1.5 py-0.5 text-xs font-semibold ${
+                r.paymentStatus === "paid" ? "border-blue text-blue" : "border-ink-soft text-ink-soft"
+              }`}
+            >
+              {r.paymentStatus === "paid"
+                ? `Paid ${formatUsd(r.amountCents)} by card`
+                : r.payMethod === "venmo"
+                  ? `${formatUsd(r.amountCents)} on Venmo`
+                  : `${formatUsd(r.amountCents)} cash at the door`}
+            </span>
+          )}
         </div>
         <a
           href={`mailto:${r.email}`}
@@ -195,5 +258,51 @@ function GuestRow({
         </button>
       </form>
     </li>
+  );
+}
+
+/** Where the host stands with Stripe: not connected, part-way, or ready. */
+function StripeStatus({
+  account,
+  connectHref,
+  justReturned,
+}: {
+  account: StripeAccount | null;
+  connectHref: string;
+  justReturned: boolean;
+}) {
+  if (account?.chargesEnabled) {
+    return (
+      <p className="border-2 border-blue bg-blue/10 px-4 py-3 text-sm">
+        <span className="font-semibold">Stripe is connected. Tickets are on sale.</span>{" "}
+        <a
+          href="https://dashboard.stripe.com"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="font-medium text-blue hover:text-blue-dark"
+        >
+          Open your Stripe dashboard →
+        </a>
+      </p>
+    );
+  }
+  return (
+    <div className="border-2 border-pink bg-pink/10 px-4 py-3 text-sm">
+      <p className="font-semibold">
+        {account
+          ? justReturned
+            ? "Stripe is still checking your details."
+            : "Finish setting up Stripe to start selling tickets."
+          : "Connect Stripe to start selling tickets."}
+      </p>
+      <p className="mt-1 text-ink-soft">
+        {account
+          ? "Guests can't buy tickets until Stripe approves your account. If Stripe asked for anything else, pick up where you left off."
+          : "It's free. Stripe asks for a few details and your bank account, then pays ticket money straight to you. Unplugg Me never holds your money."}
+      </p>
+      <a href={connectHref} className="btn mt-3 inline-block text-sm">
+        {account ? "Continue Stripe setup →" : "Connect Stripe →"}
+      </a>
+    </div>
   );
 }

@@ -2,6 +2,12 @@
 
 import { useActionState, useState } from "react";
 import { submitRsvp, updateRsvp, type FormState } from "@/app/actions";
+import {
+  formatUsd,
+  PAY_METHOD_LABEL,
+  ticketTotals,
+  type PayMethod,
+} from "@/lib/pricing";
 
 /** A guest's saved reply; present only on their private change-your-reply page. */
 export type ExistingReply = {
@@ -11,20 +17,44 @@ export type ExistingReply = {
   status: "going" | "cant";
   partySize: number;
   note: string | null;
+  /** How they said they'd pay, on a paid event. */
+  payMethod?: PayMethod | null;
+  /** They've paid by card, so their party size is fixed. */
+  paid?: boolean;
 };
+
+/** A paid event: the price per person and the ways guests can pay right now. */
+export type Pay = { priceCents: number; methods: PayMethod[] };
 
 export default function RsvpForm({
   slug,
   existing,
+  pay,
 }: {
   slug: string;
   existing?: ExistingReply;
+  pay?: Pay;
 }) {
   const [state, formAction, pending] = useActionState<FormState, FormData>(
     existing ? updateRsvp : submitRsvp,
     {}
   );
   const [party, setParty] = useState(existing?.partySize ?? 1);
+  // On a paid event, saying "I'm in" means picking how to pay (unless they've
+  // already paid by card).
+  const choosing = Boolean(pay) && !existing?.paid;
+  const methods = pay?.methods ?? [];
+  const [method, setMethod] = useState<PayMethod | null>(
+    existing?.payMethod && methods.includes(existing.payMethod)
+      ? existing.payMethod
+      : methods.length === 1
+        ? methods[0]
+        : null
+  );
+  const base = pay ? pay.priceCents * party : 0;
+  const card = choosing && method === "card" ? ticketTotals(pay!.priceCents, party) : null;
+  const partyLocked = Boolean(existing?.paid);
+  const closed = choosing && methods.length === 0;
 
   if (state.ok) {
     return (
@@ -75,6 +105,12 @@ export default function RsvpForm({
             }.`
           : "Just add your name and email. Only the host sees your reply."}
       </p>
+      {existing?.paid && (
+        <p className="mt-1 text-sm text-ink-soft">
+          You&apos;ve paid by card for {existing.partySize === 1 ? "1 person" : `${existing.partySize} people`}.
+          If you can&apos;t make it, let the host know here. Refunds are up to them.
+        </p>
+      )}
 
       <div className={`mt-4 grid gap-3 ${existing ? "" : "sm:grid-cols-2"}`}>
         <input
@@ -95,7 +131,7 @@ export default function RsvpForm({
         )}
       </div>
 
-      <div className="mt-3 flex items-center gap-3">
+      <div className={`mt-3 flex items-center gap-3 ${partyLocked ? "hidden" : ""}`}>
         <span className="text-sm text-ink-soft">Bringing anyone?</span>
         <div className="flex items-center gap-2">
           <button
@@ -129,6 +165,52 @@ export default function RsvpForm({
         className="field mt-3"
       />
 
+      {choosing && methods.length > 0 && (
+        <div className="mt-4 border-t-2 border-ink pt-3">
+          <input type="hidden" name="payMethod" value={method ?? ""} />
+          <p className="text-sm">
+            <span className="font-semibold">
+              {formatUsd(base)}
+              {party > 1 && ` (${party} × ${formatUsd(pay!.priceCents)})`}
+            </span>
+            {methods.length > 1 && <span className="text-ink-soft"> · How will you pay?</span>}
+          </p>
+          {methods.length > 1 && (
+            <div className="mt-2 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+              {methods.map((m) => (
+                <label key={m} className="flex items-center gap-2">
+                  <input
+                    type="radio"
+                    name="payMethodChoice"
+                    checked={method === m}
+                    onChange={() => setMethod(m)}
+                    className="h-4 w-4 accent-blue"
+                  />
+                  {PAY_METHOD_LABEL[m]}
+                </label>
+              ))}
+            </div>
+          )}
+          <p className="mt-2 text-xs text-ink-soft">
+            {method === "card" && card
+              ? `By card through Stripe: ${formatUsd(base)} + ${formatUsd(card.feeCents)} fee = ${formatUsd(
+                  card.chargeCents
+                )}. The fee covers card processing, plus 1% to keep Unplugg Me free. The host gets the full price.`
+              : method === "venmo"
+                ? "After you RSVP, you'll get a link that opens Venmo with the host and amount filled in."
+                : method === "cash"
+                  ? "Bring cash and pay the host at the door."
+                  : "Pick one to RSVP."}
+          </p>
+        </div>
+      )}
+      {closed && (
+        <p className="mt-3 border-2 border-line px-3 py-2 text-sm text-ink-soft">
+          This event isn&apos;t taking payments yet. The host is still setting things up, so
+          check back soon.
+        </p>
+      )}
+
       {state.error && (
         <p className="mt-3 border-2 border-pink bg-pink/10 px-3 py-2 text-sm font-medium">
           {state.error}
@@ -140,10 +222,10 @@ export default function RsvpForm({
           type="submit"
           name="status"
           value="going"
-          disabled={pending}
-          className="btn text-lg"
+          disabled={pending || closed || (choosing && !method)}
+          className="btn text-lg disabled:opacity-50"
         >
-          {pending ? "…" : "I'm in →"}
+          {pending ? "…" : card ? `Pay ${formatUsd(card.chargeCents)} →` : "I'm in →"}
         </button>
         <button
           type="submit"

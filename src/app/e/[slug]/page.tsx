@@ -9,8 +9,14 @@ import { imageUrl } from "@/lib/images";
 import MapViewClient from "@/components/MapViewClient";
 import RsvpForm from "@/components/RsvpForm";
 import SuggestionBoxButton from "@/components/SuggestionBoxButton";
+import { formatUsd, listMethods, ticketTotals } from "@/lib/pricing";
+import VenmoLink from "@/components/VenmoLink";
+import { guestPayMethods } from "@/lib/stripe";
 
-type Props = { params: Promise<{ slug: string }> };
+type Props = {
+  params: Promise<{ slug: string }>;
+  searchParams?: Promise<{ payment?: string }>;
+};
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
@@ -38,8 +44,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-export default async function SplashPage({ params }: Props) {
+export default async function SplashPage({ params, searchParams }: Props) {
   const { slug } = await params;
+  const { payment } = (await searchParams) ?? {};
   const event = await getEvent(slug).catch(() => null);
   if (!event) notFound();
 
@@ -49,6 +56,9 @@ export default async function SplashPage({ params }: Props) {
   const hasPin = typeof event.lat === "number" && typeof event.lng === "number";
   const place = [event.locationName, event.address].filter(Boolean).join(" · ");
   const canceled = Boolean(event.canceledAt);
+  const pay = event.priceCents
+    ? { priceCents: event.priceCents, methods: await guestPayMethods(event) }
+    : undefined;
 
   return (
     <main className="mx-auto w-full max-w-xl flex-1 px-6 py-10">
@@ -91,6 +101,36 @@ export default async function SplashPage({ params }: Props) {
           )}
         </header>
 
+        {pay && (
+          <div className="border-2 border-ink bg-card px-4 py-3">
+            <p>
+              <span className="font-display text-xl">{formatUsd(pay.priceCents)}</span>{" "}
+              <span className="text-ink-soft">per person</span>
+            </p>
+            {pay.methods.length > 0 ? (
+              <p className="mt-1 text-sm text-ink-soft">
+                Pay by {listMethods(pay.methods)}.
+                {pay.methods.includes("card") &&
+                  ` Card adds a ${formatUsd(ticketTotals(pay.priceCents, 1).feeCents)} processing fee.`}
+              </p>
+            ) : (
+              <p className="mt-1 text-sm text-ink-soft">
+                The host is still setting up payments.
+              </p>
+            )}
+            {pay.methods.includes("venmo") && event.venmoHandle && (
+              <VenmoLink
+                handle={event.venmoHandle}
+                amountCents={pay.priceCents}
+                note={event.title}
+                className="mt-1 inline-block text-sm font-medium text-clay hover:text-clay-dark"
+              >
+                Already in? Pay @{event.venmoHandle} on Venmo →
+              </VenmoLink>
+            )}
+          </div>
+        )}
+
         {event.description && (
           <p className="whitespace-pre-line leading-relaxed">
             {event.description}
@@ -131,7 +171,13 @@ export default async function SplashPage({ params }: Props) {
           Add to calendar →
         </a>
 
-        {!canceled && <RsvpForm slug={slug} />}
+        {payment === "canceled" && !canceled && (
+          <p className="border-2 border-pink bg-pink/10 px-3 py-2 text-sm font-medium">
+            Payment canceled, so you&apos;re not on the list yet. You can try again below.
+          </p>
+        )}
+
+        {!canceled && <RsvpForm slug={slug} pay={pay} />}
       </article>
 
       <footer className="mt-10 border-t border-line pt-6 text-sm text-ink-soft">

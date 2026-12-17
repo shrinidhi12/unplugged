@@ -5,6 +5,7 @@ import { getEvent, getRsvpByToken } from "@/lib/queries";
 import { formatEventDate, formatEventTime } from "@/lib/datetime";
 import RsvpForm from "@/components/RsvpForm";
 import SuggestionBoxButton from "@/components/SuggestionBoxButton";
+import { guestPayMethods } from "@/lib/stripe";
 
 export const metadata: Metadata = {
   title: "Change your reply · Unplugg Me",
@@ -32,6 +33,9 @@ export default async function ReplyPage({ params }: Props) {
   const date = formatEventDate(event);
   const time = formatEventTime(event);
   const canceled = Boolean(event.canceledAt);
+  const pay = event.priceCents
+    ? { priceCents: event.priceCents, methods: await guestPayMethods(event) }
+    : undefined;
 
   return (
     <main className="mx-auto w-full max-w-xl flex-1 px-6 py-10">
@@ -75,7 +79,10 @@ export default async function ReplyPage({ params }: Props) {
             status: rsvp.status,
             partySize: rsvp.partySize,
             note: rsvp.note,
+            payMethod: rsvp.payMethod,
+            paid: rsvp.paymentStatus === "paid",
           }}
+          pay={pay}
         />
       )}
     </main>

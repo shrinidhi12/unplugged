@@ -2,9 +2,9 @@
 
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
-import { and, eq, gte, sql } from "drizzle-orm";
+import { and, eq, gte, isNull, or, sql } from "drizzle-orm";
 import { getDb } from "@/db";
-import { events, rsvps, type Event } from "@/db/schema";
+import { events, rsvps, type Event, type Rsvp } from "@/db/schema";
 import { newSlug, newEditToken, newGuestToken, newId } from "@/lib/slug";
 import { hashToken, tokenMatches } from "@/lib/tokens";
 import { getRsvpByToken } from "@/lib/queries";
@@ -22,6 +22,14 @@ import {
 import { MAX_SUGGESTION_LENGTH } from "@/lib/suggestions";
 import { readImage, saveImage } from "@/lib/images";
 import { getVenue } from "@/lib/venues";
+import {
+  MAX_PRICE_CENTS,
+  MIN_PRICE_CENTS,
+  parseDollars,
+  parseVenmoHandle,
+  type PayMethod,
+} from "@/lib/pricing";
+import { createTicketCheckout, guestPayMethods, stripeEnabled } from "@/lib/stripe";
 import { normalizeShortLink, shortLinkProblem } from "@/lib/shortlink";
 
 export type FormState = {
@@ -48,6 +56,74 @@ function num(formData: FormData, key: string): number | null {
   if (!v) return null;
   const n = Number(v);
   return Number.isFinite(n) ? n : null;
+}
+
+// ---- Payments (optional) ----------------------------------------------------
+
+type PaymentValues = {
+  priceCents: number | null;
+  payCash: boolean;
+  payVenmo: boolean;
+  payCard: boolean;
+  venmoHandle: string | null;
+};
+
+const FREE: PaymentValues = {
+  priceCents: null,
+  payCash: false,
+  payVenmo: false,
+  payCard: false,
+  venmoHandle: null,
+};
+
+const PRICE_RANGE = `between ${"$"}${MIN_PRICE_CENTS / 100} and ${"$"}${(
+  MAX_PRICE_CENTS / 100
+).toLocaleString("en-US")}`;
+
+/** The payment fields shared by the create form and the host's settings. */
+function paymentValues(formData: FormData): PaymentValues | { error: string } {
+  if (str(formData, "cost") !== "paid") return FREE;
+
+  const priceCents = parseDollars(str(formData, "price"));
+  if (priceCents === null || priceCents < MIN_PRICE_CENTS || priceCents > MAX_PRICE_CENTS)
+    return { error: `Set a price per person ${PRICE_RANGE}.` };
+
+  const payCash = formData.get("payCash") === "on";
+  const payVenmo = formData.get("payVenmo") === "on";
+  const payCard = formData.get("payCard") === "on";
+  if (!payCash && !payVenmo && !payCard)
+    return { error: "Pick at least one way for guests to pay." };
+
+  let venmoHandle: string | null = null;
+  if (payVenmo) {
+    venmoHandle = parseVenmoHandle(str(formData, "venmoHandle"));
+    if (!venmoHandle)
+      return {
+        error:
+          "That Venmo username doesn't look right. It's 5–30 letters, numbers, - or _.",
+      };
+  }
+  if (payCard && !stripeEnabled())
+    return { error: "Card payments aren't available right now." };
+
+  return { priceCents, payCash, payVenmo, payCard, venmoHandle };
+}
+
+const NOT_ON_SALE =
+  "This event isn't taking payments yet. The host is still setting things up, so check back soon.";
+
+/** How a guest saying "I'm in" will pay, checked against what the event offers. */
+async function chosenMethod(
+  event: Event,
+  formData: FormData
+): Promise<{ method: PayMethod | null } | { error: string }> {
+  if (!event.priceCents) return { method: null };
+  const offered = await guestPayMethods(event);
+  if (offered.length === 0) return { error: NOT_ON_SALE };
+  const asked = str(formData, "payMethod") as PayMethod;
+  const method = offered.includes(asked) ? asked : offered.length === 1 ? offered[0] : null;
+  if (!method) return { error: "Pick how you'll pay." };
+  return { method };
 }
 
 // ---- Custom short links -----------------------------------------------------
@@ -101,6 +177,9 @@ export async function createEvent(
   if (!EMAIL_RE.test(hostEmail))
     return { error: "Add a real email — that's where your host link goes." };
 
+  const payment = paymentValues(formData);
+  if ("error" in payment) return payment;
+
   const link = await shortLinkValue(formData);
   if ("error" in link) return link;
 
@@ -145,11 +224,12 @@ export async function createEvent(
         address: str(formData, "address") || null,
         lat: num(formData, "lat"),
         lng: num(formData, "lng"),
-        imageKey,
         hostName,
         hostEmail,
         showHostName: formData.get("showHostName") === "on",
         allowContact: formData.get("allowContact") === "on",
+        imageKey,
+        ...payment,
       })
       .returning();
   } catch (err) {
@@ -212,10 +292,27 @@ export async function submitRsvp(
   if (!event) return { error: "This event no longer exists." };
   if (event.canceledAt) return { error: "This event has been canceled." };
 
-  const [existing] = await db
-    .select()
-    .from(rsvps)
-    .where(and(eq(rsvps.eventId, slug), eq(rsvps.email, email)));
+  // A paid event: "going" means picking a way to pay. Card means paying now.
+  let method: PayMethod | null = null;
+  if (status === "going") {
+    const chosen = await chosenMethod(event, formData);
+    if ("error" in chosen) return chosen;
+    method = chosen.method;
+  }
+  const buying = method === "card";
+
+  let existing: Rsvp | undefined = (
+    await db
+      .select()
+      .from(rsvps)
+      .where(and(eq(rsvps.eventId, slug), eq(rsvps.email, email)))
+  )[0];
+
+  // A checkout this email started but never paid isn't a reply yet: start over.
+  if (existing?.paymentStatus === "pending") {
+    await db.delete(rsvps).where(eq(rsvps.id, existing.id));
+    existing = undefined;
+  }
 
   if (existing) {
     // Never overwrite a reply from the public form: anyone with the event link
@@ -262,8 +359,25 @@ export async function submitRsvp(
       editTokenHash: hashToken(token),
       linkSentAt: new Date(),
       ...values,
+      payMethod: method,
+      amountCents: method ? event.priceCents! * values.partySize : null,
+      // A card payer is held as "pending" (not counted, not emailed) until
+      // Stripe confirms the payment.
+      paymentStatus: buying ? "pending" : null,
     })
     .returning();
+
+  if (buying) {
+    let checkoutUrl: string;
+    try {
+      checkoutUrl = await createTicketCheckout(event, rsvp, rsvp.partySize);
+    } catch (err) {
+      console.error("[stripe] checkout failed:", err);
+      await db.delete(rsvps).where(eq(rsvps.id, rsvp.id));
+      return { error: "We couldn't start the payment. Please try again." };
+    }
+    redirect(checkoutUrl);
+  }
 
   if (status === "going") {
     await sendGuestConfirmation(event, rsvp, token);
@@ -306,15 +420,52 @@ export async function updateRsvp(
   if (event.canceledAt) return { error: "This event has been canceled." };
 
   const db = getDb();
+
+  const paidByCard = before.paymentStatus === "paid";
+  let payment: Partial<Rsvp> = {};
+  if (paidByCard) {
+    // Tickets are already bought, so the party size stays what they paid for.
+    values.partySize = before.partySize;
+  } else if (status === "going" && event.priceCents) {
+    const chosen = await chosenMethod(event, formData);
+    if ("error" in chosen) return chosen;
+    if (chosen.method === "card") {
+      // Paying by card comes first: the reply only changes once it lands.
+      const [renamed] = await db
+        .update(rsvps)
+        .set({ name: values.name, note: values.note })
+        .where(eq(rsvps.id, before.id))
+        .returning();
+      let checkoutUrl: string;
+      try {
+        checkoutUrl = await createTicketCheckout(event, renamed, values.partySize);
+      } catch (err) {
+        console.error("[stripe] checkout failed:", err);
+        return { error: "We couldn't start the payment. Please try again." };
+      }
+      redirect(checkoutUrl);
+    }
+    payment = {
+      payMethod: chosen.method,
+      amountCents: chosen.method ? event.priceCents * values.partySize : null,
+    };
+  } else {
+    payment = { payMethod: null, amountCents: null };
+  }
+
   const [rsvp] = await db
     .update(rsvps)
-    .set(values)
+    .set({ ...values, ...payment })
     .where(eq(rsvps.id, before.id))
     .returning();
 
   // Only email when something the host counts actually changed, and only send
   // a fresh calendar invite when switching to "going".
-  if (rsvp.status !== before.status || rsvp.partySize !== before.partySize) {
+  if (
+    rsvp.status !== before.status ||
+    rsvp.partySize !== before.partySize ||
+    rsvp.payMethod !== before.payMethod
+  ) {
     if (rsvp.status === "going" && before.status !== "going") {
       await sendGuestConfirmation(event, rsvp, token);
     }
@@ -379,6 +530,38 @@ export async function updateEvent(
   return { ok: true };
 }
 
+/** The host changing how guests pay. A ticket price is locked once anyone has paid it. */
+export async function updatePayments(
+  _prev: FormState,
+  formData: FormData
+): Promise<FormState> {
+  const slug = str(formData, "slug");
+  const token = str(formData, "token");
+  const { db, event } = await requireHost(slug, token);
+
+  const payment = paymentValues(formData);
+  if ("error" in payment) return payment;
+
+  const cardChanged =
+    event.payCard && (!payment.payCard || payment.priceCents !== event.priceCents);
+  if (cardChanged) {
+    const [paid] = await db
+      .select({ n: sql<number>`count(*)::int` })
+      .from(rsvps)
+      .where(and(eq(rsvps.eventId, slug), eq(rsvps.paymentStatus, "paid")));
+    if ((paid?.n ?? 0) > 0)
+      return {
+        error:
+          "Guests have already paid by card, so the price and card payments are locked. Make a new event if you need different pricing.",
+      };
+  }
+
+  await db.update(events).set(payment).where(eq(events.id, slug));
+  revalidatePath(`/e/${slug}/manage/${token}`);
+  revalidatePath(`/e/${slug}`);
+  return { ok: true };
+}
+
 export async function removeRsvp(formData: FormData): Promise<void> {
   const slug = str(formData, "slug");
   const token = str(formData, "token");
@@ -403,12 +586,18 @@ export async function cancelEvent(formData: FormData): Promise<void> {
   const going = await db
     .select()
     .from(rsvps)
-    .where(and(eq(rsvps.eventId, slug), eq(rsvps.status, "going")));
+    .where(
+      and(
+        eq(rsvps.eventId, slug),
+        eq(rsvps.status, "going"),
+        or(isNull(rsvps.paymentStatus), eq(rsvps.paymentStatus, "paid"))
+      )
+    );
   const seen = new Set<string>();
   for (const g of going) {
     if (seen.has(g.email)) continue;
     seen.add(g.email);
-    await sendCancellationNotice(event, g.email);
+    await sendCancellationNotice(event, g.email, g.paymentStatus === "paid");
   }
 
   revalidatePath(`/e/${slug}/manage/${token}`);

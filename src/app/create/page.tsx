@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import CreateForm from "@/components/CreateForm";
 import SuggestionBoxButton from "@/components/SuggestionBoxButton";
+import { stripeEnabled } from "@/lib/stripe";
 
 export const metadata: Metadata = {
   title: "Create an event · Unplugg Me",
@@ -22,7 +23,7 @@ export default function CreatePage() {
           (No account needed)
         </p>
       </header>
-      <CreateForm />
+      <CreateForm stripeAvailable={stripeEnabled()} />
     </main>
   );
 }

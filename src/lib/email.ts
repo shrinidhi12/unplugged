@@ -3,6 +3,7 @@ import type { Event, Rsvp } from "@/db/schema";
 import { buildEventIcs } from "./ics";
 import { formatEventDate, formatEventTime } from "./datetime";
 import { manageUrl, replyUrl, shareUrl } from "./urls";
+import { formatUsd, venmoPayUrl } from "./pricing";
 
 const resend = process.env.RESEND_API_KEY
   ? new Resend(process.env.RESEND_API_KEY)
@@ -105,6 +106,37 @@ function changeLine(href: string): string {
 }
 
 /**
+ * What a "going" guest owes or paid, by how they chose to pay. Card shows the
+ * amount paid (the receipt itself comes from Stripe); Venmo gets a pre-filled
+ * pay link, on the honor system since nothing confirms it; cash is a reminder.
+ */
+function paymentBlock(event: Event, rsvp: Rsvp): { html: string; text: string } {
+  const owed = rsvp.amountCents ? formatUsd(rsvp.amountCents) : "";
+  if (rsvp.paymentStatus === "paid" && rsvp.chargedCents) {
+    const paid = formatUsd(rsvp.chargedCents);
+    return {
+      html: `<p style="font-size:14px">You paid <strong>${paid}</strong> by card. Stripe emails your receipt separately.</p>`,
+      text: `\nYou paid ${paid} by card. Stripe emails your receipt separately.`,
+    };
+  }
+  if (rsvp.payMethod === "venmo" && event.venmoHandle && owed) {
+    const href = venmoPayUrl(event.venmoHandle, rsvp.amountCents, event.title);
+    return {
+      html: `<p style="font-size:14px">You said you'll pay <strong>${owed}</strong> on Venmo.</p>
+     <p style="margin:12px 0 20px">${button(esc(href), `Pay @${esc(event.venmoHandle)} on Venmo`)}</p>`,
+      text: `\nYou said you'll pay ${owed} on Venmo. Pay @${event.venmoHandle}: ${href}`,
+    };
+  }
+  if (rsvp.payMethod === "cash" && owed) {
+    return {
+      html: `<p style="font-size:14px">Bring <strong>${owed}</strong> in cash to pay at the door.</p>`,
+      text: `\nBring ${owed} in cash to pay at the door.`,
+    };
+  }
+  return { html: "", text: "" };
+}
+
+/**
  * Emailed to the host on creation: their private manage link. This is the only
  * email that carries it, since only a hash of the token is stored.
  */
@@ -131,6 +163,7 @@ export async function sendGuestConfirmation(event: Event, rsvp: Rsvp, token: str
   const plus = rsvp.partySize > 1 ? ` (+${rsvp.partySize - 1})` : "";
   const contact = contactHost(event);
   const change = replyUrl(event.id, token);
+  const pay = paymentBlock(event, rsvp);
   const html = shell(
     `You're in: ${esc(event.title)}`,
     `<p>See you there${plus ? `, and your +${rsvp.partySize - 1}` : ""}.</p>
@@ -140,13 +173,14 @@ export async function sendGuestConfirmation(event: Event, rsvp: Rsvp, token: str
          : ""
      }</p>
      <p style="margin:20px 0">${button(splash, "See the details")}</p>
+     ${pay.html}
      <p style="font-size:14px;color:#6b6459">We've attached a calendar invite so it's already on your calendar.</p>
      ${changeLine(change)}
      ${contact.html}`
   );
   const text = `You're in for "${event.title}"${plus}.
 ${whenLine(event)}
-Details: ${splash}
+Details: ${splash}${pay.text}
 Plans changed? Change your reply (private link, don't forward): ${change}${contact.text}`;
   await send({
     to: rsvp.email,
@@ -201,13 +235,26 @@ If this wasn't you, you can ignore this email.`;
 export async function sendHostRsvpNotice(event: Event, rsvp: Rsvp) {
   const verb = rsvp.status === "going" ? "is in" : "can't make it";
   const plus = rsvp.status === "going" && rsvp.partySize > 1 ? ` (+${rsvp.partySize - 1})` : "";
+  let money = "";
+  const amount = rsvp.amountCents ? formatUsd(rsvp.amountCents) : "";
+  if (rsvp.paymentStatus === "paid" && amount) {
+    money =
+      rsvp.status === "going"
+        ? `They paid by card: ${amount} to you, paid out by Stripe.`
+        : `They'd paid ${amount} by card. If you want to refund them, do it from your Stripe dashboard.`;
+  } else if (rsvp.status === "going" && amount && rsvp.payMethod === "venmo") {
+    money = `They'll pay you ${amount} on Venmo. Check your Venmo to confirm it came in.`;
+  } else if (rsvp.status === "going" && amount && rsvp.payMethod === "cash") {
+    money = `They'll pay ${amount} in cash at the door.`;
+  }
   const html = shell(
     `${esc(rsvp.name)} ${verb}${plus}`,
     `<p><strong>${esc(rsvp.name)}</strong> ${verb}${plus} for <strong>${esc(event.title)}</strong>.</p>
+     ${money ? `<p style="font-size:14px">${money}</p>` : ""}
      ${rsvp.note ? `<p style="font-size:14px;color:#6b6459">"${esc(rsvp.note)}"</p>` : ""}
      <p style="font-size:14px;color:#6b6459">Your full guest list is on your manage page. Use the private link from your "You're hosting" email.</p>`
   );
-  const text = `${rsvp.name} ${verb}${plus} for "${event.title}".${
+  const text = `${rsvp.name} ${verb}${plus} for "${event.title}".${money ? `\n${money}` : ""}${
     rsvp.note ? `\nNote: ${rsvp.note}` : ""
   }\nYour full guest list is on your manage page (use the private link from your "You're hosting" email).`;
   await send({
@@ -219,14 +266,18 @@ export async function sendHostRsvpNotice(event: Event, rsvp: Rsvp) {
 }
 
 /** Emailed to all "going" guests if the host cancels. */
-export async function sendCancellationNotice(event: Event, guestEmail: string) {
+export async function sendCancellationNotice(event: Event, guestEmail: string, paid = false) {
   const contact = contactHost(event);
+  const refund = paid
+    ? "Refunds for tickets are up to the host. Your Stripe receipt has their contact details."
+    : "";
   const html = shell(
     `Canceled: ${esc(event.title)}`,
     `<p>Sorry — <strong>${esc(event.title)}</strong> (${whenLine(event)}) has been called off by the host.</p>
+     ${refund ? `<p style="font-size:14px">${refund}</p>` : ""}
      ${contact.html}`
   );
-  const text = `"${event.title}" (${whenLine(event)}) has been called off by the host.${contact.text}`;
+  const text = `"${event.title}" (${whenLine(event)}) has been called off by the host.${refund ? `\n${refund}` : ""}${contact.text}`;
   await send({
     to: guestEmail,
     subject: `Canceled: ${event.title}`,
