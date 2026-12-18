@@ -115,6 +115,18 @@ export default function PaymentFields({
               </div>
             )}
 
+            {!stripeAvailable && (
+              <Option
+                name="payCard"
+                checked={false}
+                onChange={() => {}}
+                disabled
+                badge="Inactive"
+                title="Card"
+                hint="Card payments through Stripe aren't switched on for Unplugg Me yet. Use cash or Venmo for now."
+              />
+            )}
+
             {stripeAvailable && (
               <>
                 <Option
@@ -151,24 +163,36 @@ function Option({
   onChange,
   title,
   hint,
+  disabled = false,
+  badge,
 }: {
   name: string;
   checked: boolean;
   onChange: (v: boolean) => void;
   title: string;
   hint: string;
+  disabled?: boolean;
+  badge?: string;
 }) {
   return (
-    <label className="flex items-start gap-3 text-sm">
+    <label
+      className={`flex items-start gap-3 text-sm ${disabled ? "cursor-not-allowed opacity-60" : ""}`}
+    >
       <input
         type="checkbox"
         name={name}
         checked={checked}
+        disabled={disabled}
         onChange={(e) => onChange(e.target.checked)}
         className="mt-0.5 h-4 w-4 shrink-0 accent-blue"
       />
       <span>
         <span className="font-semibold">{title}</span>
+        {badge && (
+          <span className="ml-2 border border-ink px-1.5 py-0.5 text-[0.7rem] font-semibold uppercase tracking-wide">
+            {badge}
+          </span>
+        )}
         <span className="block text-ink-soft">{hint}</span>
       </span>
     </label>
