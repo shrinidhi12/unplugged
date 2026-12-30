@@ -15,13 +15,13 @@
     "name": "Tompkins Square Park",
     "type": "Park / public space",
     "area": "East Village, Manhattan",
-    "listings": 106,
-    "issues": 18,
+    "listings": 116,
+    "issues": 22,
     "first_issue": "Oct 2, 2025",
-    "latest_issue": "Oct 16, 2026",
-    "latest_event": "Tompkins Distro (weekly)",
+    "latest_issue": "Dec 17, 2026",
+    "latest_event": "Ludd Club (weekly)",
     "top_host": "Summer of Ludd",
-    "recent_events": "Tompkins Distro; Luddite Club; Local Multiplayer; Weave nyc; New Rat City; Jamboree; STRANGERS Teach-In; Tech Policy Q&A"
+    "recent_events": "Ludd Club; Tompkins Distro; Luddite Club; Bulletin Board Party; Public Birthday Experiment; Local Multiplayer; Weave nyc; New Rat City"
    }
   },
   {
@@ -38,13 +38,13 @@
     "name": "Strother School of Radical Attention",
     "type": "Arts / community space",
     "area": "DUMBO, Brooklyn",
-    "listings": 67,
-    "issues": 24,
+    "listings": 77,
+    "issues": 28,
     "first_issue": "Oct 2, 2025",
-    "latest_issue": "Oct 16, 2026",
-    "latest_event": "The Dance of an Open Mind: Toni Morrison's Radical Attentions",
+    "latest_issue": "Dec 17, 2026",
+    "latest_event": "SoRA Sanctuary Celebration",
     "top_host": "School of Radical Attention (SoRA)",
-    "recent_events": "The Dance of an Open Mind: Toni Morrison's Radical Attentions; Attention Lab FEAR; Attention Lab FOR TEACHERS; Attention Lab WORLDBUILDING; Attention Lab FASHION; EYECATCH! Exhibition Opening; EYE-CATCH! Fashion Show; EYE-CATCH! Fashion Show & Dance Party"
+    "recent_events": "Sanctuary Celebration; Attention Activism 101; Odes to Death Screening and Workshop; Embodied Threads with Cinthya Santos-Briones; Attention Lab JUSTICE; Atomic Politics and Cyanotypes; Attention Lab MASKS; Attention Lab GHOSTS"
    }
   },
   {
@@ -61,10 +61,10 @@
     "name": "Stavros Niarchos Foundation Library",
     "type": "Library",
     "area": "Midtown, Manhattan",
-    "listings": 44,
-    "issues": 24,
+    "listings": 52,
+    "issues": 28,
     "first_issue": "Oct 2, 2025",
-    "latest_issue": "Oct 16, 2026",
+    "latest_issue": "Dec 17, 2026",
     "latest_event": "Crafternoon (weekly)",
     "top_host": "NYPL Offline Book Club",
     "recent_events": "Crafternoon; Offline Book Club; Who Gets to Decide How AI Enters Our Schools?; Junk Journal Night; SoRA at NYPL"
@@ -84,13 +84,13 @@
     "name": "Prospect Park",
     "type": "Park / public space",
     "area": "Prospect Park, Brooklyn",
-    "listings": 31,
-    "issues": 14,
+    "listings": 40,
+    "issues": 18,
     "first_issue": "Oct 2, 2025",
-    "latest_issue": "Oct 16, 2026",
-    "latest_event": "Pirates of Prospect Park Annual Treasure Hunt",
+    "latest_issue": "Dec 17, 2026",
+    "latest_event": "Druid School (twice weekly)",
     "top_host": "Kyle Barnes / Chimeras Collective",
-    "recent_events": "Pirates of Prospect Park Annual Treasure Hunt; Capture the Future; Druid School; Get lost day; Trephelobia Poetry Circle; Prospect Park Sunset Circlesing; Naming Ceremony; How to Throw a Party"
+    "recent_events": "Druid School; Cold Moon; Winter Solstice Ritual + Lantern Procession; Pirates of Prospect Park Annual Treasure Hunt; Capture the Future; Get lost day; Trephelobia Poetry Circle; Prospect Park Sunset Circlesing"
    }
   },
   {
@@ -107,13 +107,13 @@
     "name": "15th Street Quaker Meeting House",
     "type": "Church / meeting house",
     "area": "Stuyvesant Square, Manhattan",
-    "listings": 24,
-    "issues": 12,
+    "listings": 26,
+    "issues": 14,
     "first_issue": "Mar 2, 2026",
-    "latest_issue": "Oct 1, 2026",
-    "latest_event": "The Art of Leonard Peltier Comes to NYC",
+    "latest_issue": "Dec 17, 2026",
+    "latest_event": "EARTH CHXRCH (weekly)",
     "top_host": "Summer of Ludd",
-    "recent_events": "The Art of Leonard Peltier Comes to NYC; Earth Chxrch; Computer Care Café; Public Interest Postal Service Zine Making; Defense Against the Dark Arts; Stevie Wonder vs. The Nazis Teach-In; Hat Making & Teach-in; Pre-SoL Teach-in"
+    "recent_events": "Earth chxrch; The Art of Leonard Peltier Comes to NYC; Computer Care Café; Public Interest Postal Service Zine Making; Defense Against the Dark Arts; Stevie Wonder vs. The Nazis Teach-In; Hat Making & Teach-in; Pre-SoL Teach-in"
    }
   },
   {
@@ -130,13 +130,13 @@
     "name": "telos.haus",
     "type": "Arts / community space",
     "area": "East Williamsburg, Brooklyn",
-    "listings": 22,
-    "issues": 16,
+    "listings": 23,
+    "issues": 17,
     "first_issue": "Nov 14, 2025",
-    "latest_issue": "Aug 1, 2026",
-    "latest_event": "MO Gallery Exhibition (Free Offline Expo)",
+    "latest_issue": "Nov 1, 2026",
+    "latest_event": "Month Offline EXPO & PARTY",
     "top_host": "NYC offline community (Let's Get Off Together)",
-    "recent_events": "Month Offline Gallery Exhibition; MO Gallery Exhibition; Let's get off together; Cut the Chord Concert; SofAI Launch; Month Offline Expo; Month Offline kickoff; Appstinence IRL Office Hours"
+    "recent_events": "Month Offline EXPO & PARTY; Month Offline Gallery Exhibition; MO Gallery Exhibition; Let's get off together; Cut the Chord Concert; SofAI Launch; Month Offline Expo; Month Offline kickoff"
    }
   },
   {
@@ -176,36 +176,13 @@
     "name": "Fort Greene Park",
     "type": "Park / public space",
     "area": "Fort Greene, Brooklyn",
-    "listings": 19,
-    "issues": 10,
+    "listings": 21,
+    "issues": 12,
     "first_issue": "Oct 2, 2025",
-    "latest_issue": "Oct 16, 2026",
-    "latest_event": "Falling Leaves Moon",
+    "latest_issue": "Nov 15, 2026",
+    "latest_event": "Beaver Moon",
     "top_host": "Kyle Barnes / Chimeras Collective",
-    "recent_events": "Falling Leaves Moon; LUDD LOVERS Zine Party; October New Moon Study Circle: Technopoly; How to Throw a Party at the End of the World; Corn Moon; New Moon Study Group: Amusing Ourselves To Death; Leftist Buddhist Book Club; Dan's Phone Free Birthday Bash"
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     -73.9682,
-     40.6724
-    ]
-   },
-   "properties": {
-    "id": "brooklyn-public-library-central-library",
-    "name": "Brooklyn Public Library – Central Library",
-    "type": "Library",
-    "area": "Grand Army Plaza, Brooklyn",
-    "listings": 14,
-    "issues": 11,
-    "first_issue": "Oct 2, 2025",
-    "latest_issue": "Sep 14, 2026",
-    "latest_event": "AI and You",
-    "top_host": "Brooklyn Luddite Club",
-    "recent_events": "AI and You; CyPurr Collective: AI and You; Luddite Club; Unplatform Creatives Workshop; Unplatform; ENSHITTIFICATION w/ Cory Doctorow & Lina Khan"
+    "recent_events": "Beaver Moon; Falling Leaves Moon; LUDD LOVERS Zine Party; October New Moon Study Circle: Technopoly; How to Throw a Party at the End of the World; Corn Moon; New Moon Study Group: Amusing Ourselves To Death; Leftist Buddhist Book Club"
    }
   },
   {
@@ -222,13 +199,105 @@
     "name": "Cornerstone Makerspace",
     "type": "Makerspace",
     "area": "Washington Heights, Manhattan",
-    "listings": 12,
-    "issues": 6,
+    "listings": 17,
+    "issues": 9,
     "first_issue": "Jul 11, 2026",
-    "latest_issue": "Oct 16, 2026",
-    "latest_event": "Sewing Repair Café",
+    "latest_issue": "Dec 17, 2026",
+    "latest_event": "Collage (and other paste-y things)",
     "top_host": "Cornerstone Makerspace",
-    "recent_events": "Sewing Repair Café; Spooky Synthesizer Show and Tell; Makerspace Open House; Intro to Creative Coding; Fall in Love with the City; Soldering for Beginners II"
+    "recent_events": "Collage; The Philosophy of Repair; Knitting!; Sewing Repair Circle; Sewing Repair Café; Spooky Synthesizer Show and Tell; Makerspace Open House; Intro to Creative Coding"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.9682,
+     40.6724
+    ]
+   },
+   "properties": {
+    "id": "brooklyn-public-library-central-library",
+    "name": "Brooklyn Public Library – Central Library",
+    "type": "Library",
+    "area": "Grand Army Plaza, Brooklyn",
+    "listings": 15,
+    "issues": 12,
+    "first_issue": "Oct 2, 2025",
+    "latest_issue": "Nov 1, 2026",
+    "latest_event": "CyPurr Session: Who's the Boss",
+    "top_host": "Brooklyn Luddite Club",
+    "recent_events": "CyPurr Session: Who's the Boss; AI and You; CyPurr Collective: AI and You; Luddite Club; Unplatform Creatives Workshop; Unplatform; ENSHITTIFICATION w/ Cory Doctorow & Lina Khan"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -74.001,
+     40.7381
+    ]
+   },
+   "properties": {
+    "id": "208-w-13th-st",
+    "name": "208 W 13th St. (ITAA meeting)",
+    "type": "Arts / community space",
+    "area": "West Village, Manhattan",
+    "listings": 11,
+    "issues": 11,
+    "first_issue": "Jul 11, 2026",
+    "latest_issue": "Dec 17, 2026",
+    "latest_event": "Internet & Tech Addicts Anonymous (weekly)",
+    "top_host": "Internet & Tech Addicts Anonymous",
+    "recent_events": "Internet & Tech Addicts Anonymous"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.9948,
+     40.7165
+    ]
+   },
+   "properties": {
+    "id": "55c-chrystie-st",
+    "name": "55C Chrystie St.",
+    "type": "Arts / community space",
+    "area": "Chinatown, Manhattan",
+    "listings": 11,
+    "issues": 3,
+    "first_issue": "Nov 15, 2026",
+    "latest_issue": "Dec 17, 2026",
+    "latest_event": "DELETE DAY II",
+    "top_host": "Wini & Kyle (tied, 2 hosts)",
+    "recent_events": "Delete day ii; Exchanging Ephemera Exhibition Opening; Press stop; Winter Solstice Lantern Workshop; Info Session for Dan Fox: The First Fully Offline Candidate For President; Prompt Me, Baby!; Ned ludd swap!; Should we freak out?"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.933,
+     40.711
+    ]
+   },
+   "properties": {
+    "id": "boshis-place",
+    "name": "boshi's place",
+    "type": "Arts / community space",
+    "area": "East Williamsburg, Brooklyn",
+    "listings": 11,
+    "issues": 7,
+    "first_issue": "Nov 1, 2025",
+    "latest_issue": "Dec 1, 2026",
+    "latest_event": "Local Multiplayer",
+    "top_host": "boshi's place",
+    "recent_events": "Local Multiplayer; fall squash; execution of a pixel platformer in just hours with droqen; boshi's BIG nomic; Can Games Change the World? Showcase; boshi's spontaneous orchestra; boshi's lecture series: C. Thi Nguyen; Spotify Deletion Dance Party"
    }
   },
   {
@@ -282,6 +351,29 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
+     -73.9507,
+     40.7182
+    ]
+   },
+   "properties": {
+    "id": "petes-candy-store",
+    "name": "Pete's Candy Store",
+    "type": "Bar / cafe / restaurant",
+    "area": "Williamsburg, Brooklyn",
+    "listings": 10,
+    "issues": 5,
+    "first_issue": "Oct 1, 2026",
+    "latest_issue": "Dec 17, 2026",
+    "latest_event": "IHATEMYPHONEILOVEMYPHONE",
+    "top_host": "Unplatform",
+    "recent_events": "Ihatemyphoneilovemyphone; BRIGHT FIVE Presentation Party; Phone Free Comedy w/ Dan Fox"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
      -73.999,
      40.7344
     ]
@@ -305,22 +397,22 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     -74.001,
-     40.7381
+     -73.9293,
+     40.6942
     ]
    },
    "properties": {
-    "id": "208-w-13th-st",
-    "name": "208 W 13th St. (ITAA meeting)",
-    "type": "Arts / community space",
-    "area": "West Village, Manhattan",
-    "listings": 7,
-    "issues": 7,
-    "first_issue": "Jul 11, 2026",
-    "latest_issue": "Oct 16, 2026",
-    "latest_event": "Internet & Tech Addicts Anonymous (weekly)",
-    "top_host": "Internet & Tech Addicts Anonymous",
-    "recent_events": "Internet & Tech Addicts Anonymous"
+    "id": "lalins",
+    "name": "Lalin's",
+    "type": "Bar / cafe / restaurant",
+    "area": "Bushwick, Brooklyn",
+    "listings": 9,
+    "issues": 9,
+    "first_issue": "Jun 1, 2026",
+    "latest_issue": "Dec 1, 2026",
+    "latest_event": "Burner Phone Writing Group",
+    "top_host": "Burner Phone",
+    "recent_events": "Burner Phone Writing Group"
    }
   },
   {
@@ -351,22 +443,68 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     -73.933,
-     40.711
+     -74.0015,
+     40.7377
     ]
    },
    "properties": {
-    "id": "boshis-place",
-    "name": "boshi's place",
-    "type": "Arts / community space",
-    "area": "East Williamsburg, Brooklyn",
+    "id": "church-of-the-village",
+    "name": "Church of the Village",
+    "type": "Church / meeting house",
+    "area": "West Village, Manhattan",
     "listings": 7,
-    "issues": 5,
-    "first_issue": "Nov 1, 2025",
-    "latest_issue": "Sep 1, 2026",
-    "latest_event": "\"Can Games Change the World?\" Showcase",
-    "top_host": "boshi's place",
-    "recent_events": "Can Games Change the World? Showcase; boshi's spontaneous orchestra; boshi's lecture series: C. Thi Nguyen; Spotify Deletion Dance Party; Spotify Unwrapped"
+    "issues": 7,
+    "first_issue": "Sep 14, 2026",
+    "latest_issue": "Dec 17, 2026",
+    "latest_event": "CDNY English Country Dance & Contra (twice weekly)",
+    "top_host": "CDNY",
+    "recent_events": "CDNY English Country Dance & Contra; Cdny"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.8856,
+     40.5625
+    ]
+   },
+   "properties": {
+    "id": "fort-tilden",
+    "name": "Fort Tilden",
+    "type": "Park / public space",
+    "area": "Rockaway, Queens",
+    "listings": 7,
+    "issues": 7,
+    "first_issue": "Aug 1, 2026",
+    "latest_issue": "Nov 1, 2026",
+    "latest_event": "Fort Tilden & Breezy Point Beach Cleanup (twice weekly)",
+    "top_host": null,
+    "recent_events": "Fort Tilden & Breezy Point Beach Cleanup"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.9239,
+     40.7563
+    ]
+   },
+   "properties": {
+    "id": "museum-of-the-moving-image",
+    "name": "Museum of the Moving Image",
+    "type": "Gallery / museum",
+    "area": "Astoria, Queens",
+    "listings": 7,
+    "issues": 7,
+    "first_issue": "May 19, 2026",
+    "latest_issue": "Dec 17, 2026",
+    "latest_event": "Phone Free Fridays (weekly)",
+    "top_host": "MoMI, Light Phone & Dan Fox",
+    "recent_events": "Phone Free Fridays; Phone Free Fridays Launch; Escape the Internet"
    }
   },
   {
@@ -397,22 +535,22 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     -73.8856,
-     40.5625
+     -73.9773,
+     40.724
     ]
    },
    "properties": {
-    "id": "fort-tilden",
-    "name": "Fort Tilden",
+    "id": "la-plaza-cultural",
+    "name": "La Plaza Cultural",
     "type": "Park / public space",
-    "area": "Rockaway, Queens",
+    "area": "East Village, Manhattan",
     "listings": 6,
-    "issues": 6,
-    "first_issue": "Aug 1, 2026",
-    "latest_issue": "Oct 16, 2026",
-    "latest_event": "Fort Tilden & Breezy Point Beach Cleanup (weekly)",
-    "top_host": null,
-    "recent_events": "Fort Tilden & Breezy Point Beach Cleanup"
+    "issues": 4,
+    "first_issue": "Jun 1, 2026",
+    "latest_issue": "Dec 17, 2026",
+    "latest_event": "DIY Mushroom Cultivation Workshop",
+    "top_host": "Summer of Ludd (tied, 2 hosts)",
+    "recent_events": "DIY Mushroom Cultivation Workshop; The Card Catalog of Potential; Live Texting; Make Your Own Community Calendars; What Are You Doing Tonight? Make Your Own Event Calendar; What Are You Doing Tonight? Start Your Own Events Calendar"
    }
   },
   {
@@ -420,22 +558,22 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     -73.9293,
-     40.6942
+     -73.9921,
+     40.7593
     ]
    },
    "properties": {
-    "id": "lalins",
-    "name": "Lalin's",
-    "type": "Bar / cafe / restaurant",
-    "area": "Bushwick, Brooklyn",
+    "id": "producers-club",
+    "name": "Producers Club",
+    "type": "Club / event venue",
+    "area": "Midtown, Manhattan",
     "listings": 6,
     "issues": 6,
-    "first_issue": "Jun 1, 2026",
-    "latest_issue": "Sep 14, 2026",
-    "latest_event": "Burner Phone Writing Group",
-    "top_host": "Burner Phone",
-    "recent_events": "Burner Phone Writing Group"
+    "first_issue": "Aug 1, 2026",
+    "latest_issue": "Nov 15, 2026",
+    "latest_event": "What Does Palantir Actually Do?",
+    "top_host": null,
+    "recent_events": "What Does Palantir Actually Do?; Singles Dating Matching Using Palantir Data; Singles Dating Using Palantir Data"
    }
   },
   {
@@ -512,29 +650,6 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     -73.9773,
-     40.724
-    ]
-   },
-   "properties": {
-    "id": "la-plaza-cultural",
-    "name": "La Plaza Cultural",
-    "type": "Park / public space",
-    "area": "East Village, Manhattan",
-    "listings": 5,
-    "issues": 3,
-    "first_issue": "Jun 1, 2026",
-    "latest_issue": "Jun 20, 2026",
-    "latest_event": "The Card Catalog of Potential",
-    "top_host": "Summer of Ludd (tied, 2 hosts)",
-    "recent_events": "The Card Catalog of Potential; Live Texting; Make Your Own Community Calendars; What Are You Doing Tonight? Make Your Own Event Calendar; What Are You Doing Tonight? Start Your Own Events Calendar"
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
      -74.0048,
      40.7502
     ]
@@ -558,22 +673,22 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     -73.9507,
-     40.7182
+     -73.9216,
+     40.7046
     ]
    },
    "properties": {
-    "id": "petes-candy-store",
-    "name": "Pete's Candy Store",
-    "type": "Bar / cafe / restaurant",
-    "area": "Williamsburg, Brooklyn",
+    "id": "the-sultan-room",
+    "name": "The Sultan Room",
+    "type": "Club / event venue",
+    "area": "Bushwick, Brooklyn",
     "listings": 5,
-    "issues": 2,
-    "first_issue": "Oct 1, 2026",
-    "latest_issue": "Oct 16, 2026",
-    "latest_event": "\"BRIGHT FIVE\" Presentation Party",
-    "top_host": "Dan Fox (Phone-Free Adelphi)",
-    "recent_events": "BRIGHT FIVE Presentation Party; Phone Free Comedy w/ Dan Fox; Ihatemyphoneilovemyphone"
+    "issues": 5,
+    "first_issue": "Aug 1, 2026",
+    "latest_issue": "Dec 1, 2026",
+    "latest_event": "dumb x BAIRD",
+    "top_host": "Burner Phone (tied, 2 hosts)",
+    "recent_events": "dumb x BAIRD; Burner Phone MISS WORLD Launch Party; Vainglory Record Release Show"
    }
   },
   {
@@ -627,45 +742,22 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     -73.9921,
-     40.7593
+     -73.9842,
+     40.7208
     ]
    },
    "properties": {
-    "id": "producers-club",
-    "name": "Producers Club",
+    "id": "caveat",
+    "name": "Caveat",
     "type": "Club / event venue",
-    "area": "Midtown, Manhattan",
+    "area": "Lower East Side, Manhattan",
     "listings": 4,
-    "issues": 4,
-    "first_issue": "Aug 1, 2026",
-    "latest_issue": "Oct 1, 2026",
-    "latest_event": "Singles Dating Matching Using Palantir Data",
-    "top_host": null,
-    "recent_events": "Singles Dating Matching Using Palantir Data; Singles Dating Using Palantir Data"
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     -73.9216,
-     40.7046
-    ]
-   },
-   "properties": {
-    "id": "the-sultan-room",
-    "name": "The Sultan Room",
-    "type": "Club / event venue",
-    "area": "Bushwick, Brooklyn",
-    "listings": 4,
-    "issues": 4,
-    "first_issue": "Aug 1, 2026",
-    "latest_issue": "Sep 14, 2026",
-    "latest_event": "Burner Phone MISS WORLD Launch Party",
-    "top_host": "Burner Phone (tied, 2 hosts)",
-    "recent_events": "Burner Phone MISS WORLD Launch Party; Vainglory Record Release Show"
+    "issues": 3,
+    "first_issue": "Oct 1, 2026",
+    "latest_issue": "Nov 1, 2026",
+    "latest_event": "REAL LIFE TONIGHT",
+    "top_host": "Ian & Amelia",
+    "recent_events": "Real life tonight; We're Ready tobelieve You"
    }
   },
   {
@@ -689,6 +781,29 @@
     "latest_event": "Bay Ridge Figure Drawing",
     "top_host": "Amanda Hanna-McLeer",
     "recent_events": "Bay Ridge Figure Drawing"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.9909,
+     40.7269
+    ]
+   },
+   "properties": {
+    "id": "wow-cafe-theater",
+    "name": "WOW Café Theater",
+    "type": "Club / event venue",
+    "area": "East Village, Manhattan",
+    "listings": 4,
+    "issues": 3,
+    "first_issue": "Nov 15, 2026",
+    "latest_issue": "Dec 17, 2026",
+    "latest_event": "Speak into Soul Open Jam",
+    "top_host": "Speak Into Soul (tied, 2 hosts)",
+    "recent_events": "Speak into Soul Open Jam; Speakeasily: A Femme Focused Open Mic"
    }
   },
   {
@@ -735,52 +850,6 @@
     "latest_event": "Global Endurance Collective Launch",
     "top_host": "Global Endurance Collective (tied, 2 hosts)",
     "recent_events": "Global Endurance Collective Launch; Newsreel Launch: The Feed Is Cooked; Newsreel: Feed Is Cooked"
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     -73.9842,
-     40.7208
-    ]
-   },
-   "properties": {
-    "id": "caveat",
-    "name": "Caveat",
-    "type": "Club / event venue",
-    "area": "Lower East Side, Manhattan",
-    "listings": 3,
-    "issues": 2,
-    "first_issue": "Oct 1, 2026",
-    "latest_issue": "Oct 16, 2026",
-    "latest_event": "REAL LIFE TONIGHT",
-    "top_host": "Ian & Amelia",
-    "recent_events": "Real life tonight; We're Ready tobelieve You"
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     -74.0015,
-     40.7377
-    ]
-   },
-   "properties": {
-    "id": "church-of-the-village",
-    "name": "Church of the Village",
-    "type": "Church / meeting house",
-    "area": "West Village, Manhattan",
-    "listings": 3,
-    "issues": 3,
-    "first_issue": "Sep 14, 2026",
-    "latest_issue": "Oct 16, 2026",
-    "latest_event": "CDNY English Country Dance & Contra (twice weekly)",
-    "top_host": "CDNY",
-    "recent_events": "CDNY English Country Dance & Contra; Cdny"
    }
   },
   {
@@ -926,29 +995,6 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     -73.9239,
-     40.7563
-    ]
-   },
-   "properties": {
-    "id": "museum-of-the-moving-image",
-    "name": "Museum of the Moving Image",
-    "type": "Gallery / museum",
-    "area": "Astoria, Queens",
-    "listings": 3,
-    "issues": 3,
-    "first_issue": "May 19, 2026",
-    "latest_issue": "Oct 16, 2026",
-    "latest_event": "Phone Free Fridays (weekly)",
-    "top_host": "MoMI, Light Phone & Dan Fox (tied, 3 hosts)",
-    "recent_events": "Phone Free Fridays; Phone Free Fridays Launch; Escape the Internet"
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
      -73.9839,
      40.7262
     ]
@@ -1018,6 +1064,52 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
+     -73.9883,
+     40.7664
+    ]
+   },
+   "properties": {
+    "id": "prime-produce",
+    "name": "Prime Produce",
+    "type": "Arts / community space",
+    "area": "Hell's Kitchen, Manhattan",
+    "listings": 3,
+    "issues": 3,
+    "first_issue": "Oct 1, 2026",
+    "latest_issue": "Nov 1, 2026",
+    "latest_event": "No Lights, No Lycra",
+    "top_host": null,
+    "recent_events": "No Lights, No Lycra"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.9531,
+     40.6681
+    ]
+   },
+   "properties": {
+    "id": "rodeo",
+    "name": "Rodeo",
+    "type": "Bar / cafe / restaurant",
+    "area": "Crown Heights, Brooklyn",
+    "listings": 3,
+    "issues": 3,
+    "first_issue": "Oct 16, 2026",
+    "latest_issue": "Nov 15, 2026",
+    "latest_event": "Sevin's Friendsgiving soirée",
+    "top_host": "Empty Set",
+    "recent_events": "Sevin's Friendsgiving soirée; EMPTY SET Issue 2 Launch Party"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
      -73.9298,
      40.6985
     ]
@@ -1034,6 +1126,29 @@
     "latest_event": "GUNK's Third Birthday Party",
     "top_host": "GUNK",
     "recent_events": "GUNK's Third Birthday Party; Break Up with Spotify"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -74.0033,
+     40.7063
+    ]
+   },
+   "properties": {
+    "id": "tane-poetry-library",
+    "name": "Tane Poetry Library",
+    "type": "Library",
+    "area": "South Street Seaport, Manhattan",
+    "listings": 3,
+    "issues": 3,
+    "first_issue": "Sep 14, 2026",
+    "latest_issue": "Nov 1, 2026",
+    "latest_event": "Dear Dear: An Afternoon with Poet Reuben Gelley Newman",
+    "top_host": "Walt Whitman Initiative",
+    "recent_events": "Dear Dear: An Afternoon with Reuben Gelley Newman; Dear Dear: An Afternoon with Poet Reuben Gelley Newman; Song of Myself Marathon"
    }
   },
   {
@@ -1080,6 +1195,75 @@
     "latest_event": "CDNY Dance Lab",
     "top_host": "CDNY",
     "recent_events": "CDNY Dance Lab"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.9816,
+     40.7733
+    ]
+   },
+   "properties": {
+    "id": "american-folk-art-museum",
+    "name": "American Folk Art Museum",
+    "type": "Gallery / museum",
+    "area": "Lincoln Square, Manhattan",
+    "listings": 2,
+    "issues": 2,
+    "first_issue": "Dec 1, 2026",
+    "latest_issue": "Dec 17, 2026",
+    "latest_event": "Art Encounter & Poetic Response",
+    "top_host": "Miranda McGough",
+    "recent_events": "Art Encounter & Poetic Response; Art Encounter"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.9704,
+     40.6898
+    ]
+   },
+   "properties": {
+    "id": "bar-heretic",
+    "name": "Bar Heretic",
+    "type": "Bar / cafe / restaurant",
+    "area": "Fort Greene, Brooklyn",
+    "listings": 2,
+    "issues": 2,
+    "first_issue": "Nov 1, 2026",
+    "latest_issue": "Dec 1, 2026",
+    "latest_event": "S.T.A.R.E.: A Digital Wellness Audit",
+    "top_host": "Dan Fox (Phone-Free Adelphi)",
+    "recent_events": "S.T.A.R.E.: A Digital Wellness Audit"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.956,
+     40.6767
+    ]
+   },
+   "properties": {
+    "id": "cordelia",
+    "name": "Cordelia",
+    "type": "Bar / cafe / restaurant",
+    "area": "Crown Heights, Brooklyn",
+    "listings": 2,
+    "issues": 2,
+    "first_issue": "Nov 1, 2026",
+    "latest_issue": "Dec 1, 2026",
+    "latest_event": "Writer's Group",
+    "top_host": "Allison",
+    "recent_events": "Writer's Group; Ritual writing group"
    }
   },
   {
@@ -1179,22 +1363,68 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     -74.0033,
-     40.7063
+     -73.9081,
+     40.7064
     ]
    },
    "properties": {
-    "id": "tane-poetry-library",
-    "name": "Tane Poetry Library",
-    "type": "Library",
-    "area": "South Street Seaport, Manhattan",
+    "id": "ridgewood-commons",
+    "name": "Ridgewood Commons",
+    "type": "Arts / community space",
+    "area": "Ridgewood, Queens",
     "listings": 2,
     "issues": 2,
-    "first_issue": "Sep 14, 2026",
-    "latest_issue": "Oct 16, 2026",
-    "latest_event": "Dear Dear: An Afternoon with Reuben Gelley Newman",
-    "top_host": "Walt Whitman Initiative",
-    "recent_events": "Dear Dear: An Afternoon with Reuben Gelley Newman; Song of Myself Marathon"
+    "first_issue": "Nov 15, 2026",
+    "latest_issue": "Dec 1, 2026",
+    "latest_event": "INNER WORLDS",
+    "top_host": "Lazlo",
+    "recent_events": "Inner worlds; Recording to Tape 101"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.9576,
+     40.707
+    ]
+   },
+   "properties": {
+    "id": "williamsburgh-library",
+    "name": "Williamsburgh Library",
+    "type": "Library",
+    "area": "Williamsburg, Brooklyn",
+    "listings": 2,
+    "issues": 2,
+    "first_issue": "Feb 2, 2026",
+    "latest_issue": "Nov 1, 2026",
+    "latest_event": "On The Origin of Skibidi: A Teach-In on the Internet-ification of Our Everyday Words",
+    "top_host": null,
+    "recent_events": "On The Origin of Skibidi: A Teach-In on the Internet-ification of Our Everyday Words; Internet of Shit Teach-In"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.9769,
+     40.7288
+    ]
+   },
+   "properties": {
+    "id": "times-up",
+    "name": "Time's Up",
+    "type": "Arts / community space",
+    "area": "East Village, Manhattan",
+    "listings": 1,
+    "issues": 1,
+    "first_issue": "Dec 17, 2026",
+    "latest_issue": "Dec 17, 2026",
+    "latest_event": "Bike Repair (twice weekly)",
+    "top_host": "Time's Up",
+    "recent_events": "Bike Repair"
    }
   }
  ]

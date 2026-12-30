@@ -74,7 +74,8 @@ function ExternalLink({ href, children }: { href: string; children: React.ReactN
   );
 }
 
-const LINKABLE = /(https?:\/\/[^\s)]+|[\w.+-]+@[\w-]+\.[\w.-]+)/g;
+// A full stop or comma right after a link is punctuation, not part of it.
+const LINKABLE = /(https?:\/\/[^\s)]*[^\s).,]|[\w.+-]+@[\w-]+(?:\.[\w-]+)+)/g;
 
 /** Freeform text from the sheet: keeps line breaks, links URLs and emails. */
 function Freeform({ text }: { text: string | null }) {

@@ -27,6 +27,9 @@ _Source: `src/app/layout.tsx`, `src/app/manifest.ts`_
 
 _Source: `src/app/page.tsx`_
 
+- **Nav menu (top right):** Resources
+  - Find a venue (`/find-a-venue`)
+  - Find events (links to nycofftech.com)
 - **Nav link (top right):** Create an event
 - **Eyebrow:** Social infrastructure outside big tech
 - **Headline:** Host and find events for your community

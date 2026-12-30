@@ -1,4 +1,4 @@
-# Venue references extracted from all 27 NYC Off Tech issues (Oct 2025 - Oct 2026).
+# Venue references extracted from all 32 NYC Off Tech issues (Oct 2025 - Dec 2026).
 # One row = one event listing in one issue (a recurring series listed within an issue counts once,
 # dated to its last listed occurrence). "N:<hood>" = undisclosed address, neighborhood only.
 
@@ -30,6 +30,12 @@ ISSUES = {
  "I25": ("2026-09-14", "NYC Off Tech — Mid-September Updates", "nyc-off-tech-mid-september-updates"),
  "I26": ("2026-10-01", "NYC Off Tech — OCTOBER (2026)", "nyc-off-tech-october-26"),
  "I27": ("2026-10-16", "NYC Off Tech — Mid-October Updates (2026)", "nyc-off-tech-mid-october-updates-26"),
+ "I28": ("2026-11-01", "NYC Off Tech — NOVEMBER (2026)", "nyc-off-tech-november-26"),
+ "I29": ("2026-11-15", "NYC Off Tech — Mid-November Updates (2026)", "nyc-off-tech-mid-november-updates-26"),
+ "I30": ("2026-12-01", "NYC Off Tech — DECEMBER (2026)", "nyc-off-tech-december-26"),
+ "I31": ("2026-12-17", "NYC Off Tech — Mid-December Updates (2026)", "nyc-off-tech-mid-december-updates-26"),
+ # No listings of its own; it only postpones Delete Day II (Dec 27).
+ "I32": ("2026-12-27", "NYC Off Tech — Thank you for a great year! & mini updates", "nyc-off-tech-thank-you-for-a-great-year-mini"),
 }
 
 # code -> (canonical name, area/address, type)
@@ -182,6 +188,36 @@ V = {
  "COLLIDER": ("Collider NYC", "Manhattan", "Arts / community space"),
  "215": ("215th St. Stairs", "Inwood, Manhattan", "Park / public space"),
  "136MILTON": ("136 Milton St.", "Greenpoint, Brooklyn", "Arts / community space"),
+ "CHRYSTIE": ("55C Chrystie St. (basement)", "Chinatown/Lower East Side, Manhattan", "Arts / community space"),
+ "WOW": ("WOW Café Theater", "East Village, Manhattan", "Event venue / club"),
+ "AFAM": ("American Folk Art Museum", "Lincoln Square, Manhattan", "Gallery / museum"),
+ "RWCOMMONS": ("Ridgewood Commons", "Ridgewood, Queens", "Arts / community space"),
+ "CORDELIA": ("Cordelia Brooklyn", "Crown Heights, Brooklyn", "Cafe / bar / restaurant"),
+ "HERETIC": ("Bar Heretic", "Brooklyn", "Cafe / bar / restaurant"),
+ "STARR": ("Starr Bar", "Bushwick, Brooklyn", "Cafe / bar / restaurant"),
+ "ORB": ("The Orb", "62 Flushing Ave., Brooklyn", "Event venue / club"),
+ "TIMESUP": ("Time's Up (626 E 14th St.)", "East Village, Manhattan", "Arts / community space"),
+ "LOISAIDA36": ("36 Loisaida Ave.", "East Village, Manhattan", "Arts / community space"),
+ "AURA57": ("Aura 57", "Midtown, Manhattan", "Event venue / club"),
+ "FRIENDSLOVERS": ("Friends & Lovers", "Crown Heights, Brooklyn", "Event venue / club"),
+ "BLACKCAT": ("Black Cat LES", "Lower East Side, Manhattan", "Cafe / bar / restaurant"),
+ "ARTHAUS": ("Brooklyn Art Haus", "Williamsburg, Brooklyn", "Event venue / club"),
+ "STUDIO151": ("Studio 151", "East Village, Manhattan", "Cafe / bar / restaurant"),
+ "CHRISTIES": ("Christie's Rockefeller Center", "Midtown, Manhattan", "Gallery / museum"),
+ "BALANCE": ("Balance Arts Center", "Midtown, Manhattan", "Arts / community space"),
+ "SCHWARZMAN": ("Stephen A. Schwarzman Building (NYPL)", "Midtown, Manhattan", "Library"),
+ "VILLAGEEAST": ("Village East by Angelika", "East Village, Manhattan", "Event venue / club"),
+ "MACHATE": ("Machate Circle", "Windsor Terrace, Brooklyn", "Park / public space"),
+ "ARTSCLUB": ("The National Arts Club", "Gramercy, Manhattan", "Arts / community space"),
+ "MOMA": ("MoMA", "Midtown, Manhattan", "Gallery / museum"),
+ "BKCM": ("Brooklyn Conservatory of Music", "Park Slope, Brooklyn", "Arts / community space"),
+ "JAVITS": ("Javits Center (outside)", "Hudson Yards, Manhattan", "Park / public space"),
+ "TIMESSQ": ("Times Square", "Midtown, Manhattan", "Park / public space"),
+ "FARMONE": ("farm.one", "Prospect Heights, Brooklyn", "Event venue / club"),
+ "ANTHRO": ("Anthroposophical Society", "Chelsea, Manhattan", "Arts / community space"),
+ "ATA": ("American Theatre of Actors", "Midtown, Manhattan", "Event venue / club"),
+ "FOLEY": ("Foley Square", "Civic Center, Manhattan", "Park / public space"),
+ "BOSSANOVA": ("Bossa Nova Civic Club", "Bushwick, Brooklyn", "Event venue / club"),
 }
 
 # Host normalization
@@ -1023,6 +1059,187 @@ I27|Phone Free Fridays (weekly)|2026-10-30|MOMI|MoMI, Light Phone & Dan Fox
 I27|Fort Tilden & Breezy Point Beach Cleanup (weekly)|2026-10-31|FTILDEN|
 I27|Tompkins Distro (weekly)|2026-10-31|TSP|
 I27|Internet & Tech Addicts Anonymous (weekly)|2026-10-31|ITAA208|ITAA
+I28|Songwriting Circle|2026-11-01|N:Bushwick|
+I28|EARTH CHXRCH|2026-11-01|LOISAIDA36|Church of Stop Shopping
+I28|On The Origin of Skibidi: A Teach-In on the Internet-ification of Our Everyday Words|2026-11-03|WBLIB|
+I28|Attention Lab GHOSTS|2026-11-03|SORA|SoRA
+I28|EMPTY SET Issue 2 Launch Party|2026-11-03|RODEO|Empty Set
+I28|REAL LIFE TONIGHT|2026-11-03|CAVEAT|Ian & Amelia
+I28|No Lights, No Lycra|2026-11-04|PRIME|
+I28|Andrew Yang's OFFLINE|2026-11-05|AURA57|Andrew Yang / Noble Mobile
+I28|Frontyard FM Dance Party|2026-11-06|FRIENDSLOVERS|Frontyard FM
+I28|Pirates of Prospect Park Annual Treasure Hunt|2026-11-07|PP|Mad Hatchery
+I28|Public Birthday Experiment|2026-11-07|TSP|Lazlo
+I28|Dear Dear: An Afternoon with Poet Reuben Gelley Newman|2026-11-07|TANE|Walt Whitman Initiative
+I28|"BRIGHT FIVE" Presentation Party|2026-11-07|PETES|Unplat
+I28|Jungle Games 4.0|2026-11-08|N:Undisclosed|Samvit
+I28|A Poetic Encounter with a Public Artwork|2026-11-08|N:Undisclosed|Miranda McGough
+I28|contact improv jam & open decks|2026-11-08|N:Bushwick|Event Runners
+I28|Film Screening: Cobalt Rush|2026-11-09|N:Carroll Gardens|
+I28|Nuit des Langues|2026-11-09|BLACKCAT|
+I28|How to Start a Letter-Writing Circle|2026-11-09|N:Bed-Stuy|Connor
+I28|Bulletin Board Party|2026-11-10|TSP|Connor
+I28|S.T.A.R.E.: A Digital Wellness Audit|2026-11-10|HERETIC|Dan Fox
+I28|Attention Activism CLOWN SHOW|2026-11-10|ARTHAUS|BoNkQUE the Clown
+I28|Burner Phone Writing Group|2026-11-11|LALINS|BP
+I28|Frontyard FM Vinyl DJ Set|2026-11-11|STUDIO151|Frontyard FM
+I28|THE EMPIRE STATE STRIKES BACK|2026-11-12|COLLIDER|NY Tech Accountability Project (NYTAP)
+I28|Attention Lab MASKS|2026-11-12|SORA|SoRA
+I28|Silent Reading Circle|2026-11-12|N:Bed-Stuy|Connor
+I28|Month Offline EXPO & PARTY|2026-11-12|TELOS|MO
+I28|Atomic Politics and Cyanotypes|2026-11-14|SORA|elin o'Hara slavick
+I28|RITUAL WRITING GROUP|2026-11-14|CORDELIA|Allison
+I28|CyPurr Session: Who's the Boss|2026-11-14|BPL|CyPurr
+I28|SPINSTER: Art-Curious Club|2026-11-16|CHRISTIES|SPINSTER
+I28|Reading Rilke's "Duino Elegies"|2026-11-15|N:Greenpoint|
+I28|Sunday Dérive|2026-11-15|N:Park Slope/Prospect Heights|Katie
+I28|Dancing in Fire: Wisdom and Compassion Practices|2026-11-15|BALANCE|Dharma Gates
+I28|Letter-Writing Circles (Bed-Stuy & UWS)|2026-11-23|N:Various|Connor
+I28|What Does Palantir Actually Do?|2026-11-17|PRODUCERS|
+I28|The Drug in Our Pocket Screening & Conversation|2026-11-19|SCHWARZMAN|NYPL
+I28|Offline Book Club: The Last Human Job|2026-11-19|SNFL|NYPLBC
+I28|Winter Solstice Lantern Workshop|2026-11-19|N:Gowanus|Wini & Kyle
+I28|INFRASTRUCTURE PARTY!|2026-11-19|N:Brooklyn|
+I28|Beaver Moon|2026-11-23|FGP|Kyle
+I28|Attention Activism 101|2026-12-14|SORA|SoRA
+I28|Luddite Club (weekly)|2026-11-29|TSP|LC
+I28|Druid School (twice weekly)|2026-11-26|PP|
+I28|CDNY English Country Dance & Contra (twice weekly)|2026-11-28|CHURCHVILLAGE|CDNY
+I28|Phone-Free Adelphi (weekly)|2026-11-25|N:Fort Greene|Dan
+I28|Pick Up Pigeons Trash Clean Up (weekly)|2026-11-26|N:Rotating neighborhoods|Pick Up Pigeons
+I28|Crafternoon (weekly)|2026-11-27|SNFL|NYPL
+I28|Phone Free Fridays (weekly)|2026-11-27|MOMI|MoMI, Light Phone & Dan Fox
+I28|Fort Tilden & Breezy Point Beach Cleanup (twice weekly)|2026-11-28|FTILDEN|
+I28|Tompkins Distro (weekly)|2026-11-28|TSP|
+I28|PLG Trash Club (weekly)|2026-11-29|N:Prospect Lefferts Gardens|PLG Trash Club
+I28|Internet & Tech Addicts Anonymous (weekly)|2026-11-28|ITAA208|ITAA
+I29|Reading Rilke's "Duino Elegies"|2026-11-15|N:Greenpoint|
+I29|Sunday Dérive|2026-11-15|N:Park Slope/Prospect Heights|Katie
+I29|Dancing in Fire: Wisdom and Compassion Practices|2026-11-15|BALANCE|Dharma Gates
+I29|Martyr's Day|2026-11-15|N:504 Grand St. (directions by email)|RCS
+I29|SPINSTER: Art-Curious Club|2026-11-16|CHRISTIES|SPINSTER
+I29|Letter-Writing Circles (Bed-Stuy & UWS)|2026-11-23|N:Various|Connor
+I29|Recording to Tape 101|2026-11-17|RWCOMMONS|
+I29|What Does Palantir Actually Do?|2026-11-17|PRODUCERS|
+I29|boshi's BIG nomic|2026-11-18|BOSHI|Boshi
+I29|LOVE APPTUALLY Film Screening|2026-11-18|VILLAGEEAST|DOC NYC
+I29|The Drug in Our Pocket Screening & Conversation|2026-11-19|SCHWARZMAN|NYPL
+I29|Offline Book Club: The Last Human Job|2026-11-19|SNFL|NYPLBC
+I29|Winter Solstice Lantern Workshop|2026-11-19|N:Gowanus|Wini & Kyle
+I29|INFRASTRUCTURE PARTY!|2026-11-19|N:Brooklyn|
+I29|Sevin's Friendsgiving soirée|2026-11-21|RODEO|Sevin's
+I29|The Philosophy of Repair|2026-11-21|CORNER|Corner
+I29|Sewing Repair Circle|2026-11-22|CORNER|Corner
+I29|Beaver Moon|2026-11-23|FGP|Kyle
+I29|Speakeasily: A Femme Focused Open Mic|2026-11-24|WOW|Speakeasily
+I29|Community Solitaire|2026-11-29|MACHATE|
+I29|Attention Activism 101|2026-12-14|SORA|SoRA
+I29|Will and Attention Book Talk with Meghan O'Gieblyn|2026-12-01|ARTSCLUB|
+I29|Once Upon a Time in Harlem Screening and Q&A|2026-12-01|MOMA|
+I29|Burner Phone Writing Group|2026-12-02|LALINS|BP
+I29|Stronger Regulation, Safer Technology|2026-12-04|BKCM|
+I29|SHOULD WE FREAK OUT?|2026-12-06|CHRYSTIE|OffTech
+I29|Ludd Club (weekly)|2026-11-29|TSP|LC
+I29|Druid School (twice weekly)|2026-11-26|PP|
+I29|CDNY English Country Dance & Contra (twice weekly)|2026-11-28|CHURCHVILLAGE|CDNY
+I29|Phone-Free Adelphi (weekly)|2026-11-25|N:Fort Greene|Dan
+I29|Pick Up Pigeons Trash Clean Up (weekly)|2026-11-26|N:Rotating neighborhoods|Pick Up Pigeons
+I29|Crafternoon (weekly)|2026-11-27|SNFL|NYPL
+I29|Phone Free Fridays (weekly)|2026-11-27|MOMI|MoMI, Light Phone & Dan Fox
+I29|Tompkins Distro (weekly)|2026-11-28|TSP|
+I29|PLG Trash Club (weekly)|2026-11-29|N:Prospect Lefferts Gardens|PLG Trash Club
+I29|Internet & Tech Addicts Anonymous (weekly)|2026-11-28|ITAA208|ITAA
+I30|Will and Attention Book Talk with Meghan O'Gieblyn|2026-12-01|ARTSCLUB|
+I30|Once Upon a Time in Harlem Screening and Q&A|2026-12-01|MOMA|
+I30|execution of a pixel platformer in just hours with droqen|2026-12-02|BOSHI|Boshi
+I30|Burner Phone Writing Group|2026-12-02|LALINS|BP
+I30|Attention Lab JUSTICE|2026-12-03|SORA|SoRA
+I30|Stronger Regulation, Safer Technology|2026-12-04|BKCM|
+I30|SHOULD WE FREAK OUT?|2026-12-06|CHRYSTIE|OffTech
+I30|fall squash|2026-12-05|BOSHI|Boshi
+I30|Embodied Threads with Cinthya Santos-Briones|2026-12-05|SORA|SoRA
+I30|Songwriting Circle|2026-12-06|N:Bushwick|
+I30|Art Encounter|2026-12-06|AFAM|Miranda McGough
+I30|NED LUDD SWAP!|2026-12-08|CHRYSTIE|
+I30|Prompt Me, Baby!|2026-12-09|CHRYSTIE|Sofia Antebi
+I30|Phone Free Adelphi: A Screen-less Holiday Fête|2026-12-09|N:Fort Greene|Dan
+I30|PARTY FOR HUMANITY|2026-12-10|JAVITS|
+I30|Odes to Death Screening and Workshop|2026-12-10|SORA|Leigh Davis
+I30|Sidewalk Study SONIC ARSENAL|2026-12-10|TIMESSQ|Study
+I30|Winter Solstice Lantern Workshop|2026-12-10|CHRYSTIE|Wini & Kyle
+I30|dumb x BAIRD|2026-12-10|SULTAN|dumb.co
+I30|INNER WORLDS|2026-12-11|RWCOMMONS|Lazlo
+I30|Info Session for Dan Fox: The First Fully Offline Candidate For President|2026-12-12|CHRYSTIE|Dan Fox
+I30|Writer's Group|2026-12-12|CORDELIA|Allison
+I30|Jungle Games 5.0|2026-12-12|N:Undisclosed|Samvit
+I30|IHATEMYPHONEILOVEMYPHONE|2026-12-12|PETES|Amalia
+I30|Sidewalk Study REPENT OF EGOISM|2026-12-13|N:Greenwich Village|Study
+I30|Knitting!|2026-12-13|CORNER|Corner
+I30|Consumption Book Club: Ruins, Child|2026-12-13|FARMONE|Consumption Book Club
+I30|Local Multiplayer|2026-12-13|BOSHI|
+I30|contact improv jam & open decks: 1 Year Jammiversary|2026-12-13|N:Bushwick|Event Runners
+I30|Letter-Writing Circles|2026-12-14|N:Upper West Side|Colin
+I30|Reclaiming the Luddite in the 21st Century|2026-12-15|ANTHRO|New Center
+I30|Speakeasily: A Femme Focused Open Mic|2026-12-15|WOW|Speakeasily
+I30|S.T.A.R.E.: A Digital Wellness Audit|2026-12-15|HERETIC|Dan Fox
+I30|SoRA Sanctuary Celebration|2026-12-17|SORA|SoRA
+I30|Offline Book Club: Transcription|2026-12-17|SNFL|NYPLBC
+I30|Lt. Love's Boot Camp for Lonely People Like You|2026-12-17|STARR|Lt. Love
+I30|Winter Solstice Lantern Workshop|2026-12-17|N:Bed-Stuy|Wini & Kyle
+I30|A Zack Double Feature at Zack's|2026-12-20|N:Ridgewood|
+I30|dumb your phone! Screening|2026-12-17|ORB|Get Real Initiative & dumb.co
+I30|Exchanging Ephemera Exhibition Opening|2026-12-18|CHRYSTIE|
+I30|"BRIGHT FIVE" Presentation Party|2026-12-19|PETES|Unplat
+I30|Speak into Soul Open Jam|2026-12-19|WOW|Speak Into Soul
+I30|Winter Solstice Ritual + Lantern Procession|2026-12-20|PP|Wini & Kyle
+I30|tending the commons|2026-12-20|N:Lower East Side|
+I30|Cold Moon|2026-12-22|PP|Kyle
+I30|DELETE DAY II|2026-12-27|CHRYSTIE|
+I30|Ludd Club (weekly)|2026-12-27|TSP|LC
+I30|EARTH CHXRCH (weekly)|2026-12-20|QUAKER|Church of Stop Shopping
+I30|Druid School (twice weekly)|2026-12-31|PP|
+I30|CDNY English Country Dance & Contra (twice weekly)|2026-12-29|CHURCHVILLAGE|CDNY
+I30|Phone-Free Adelphi (weekly)|2026-12-16|N:Fort Greene|Dan
+I30|Pick Up Pigeons Trash Clean Up (weekly)|2026-12-31|N:Rotating neighborhoods|Pick Up Pigeons
+I30|Crafternoon (weekly)|2026-12-25|SNFL|NYPL
+I30|Phone Free Fridays (weekly)|2026-12-25|MOMI|MoMI, Light Phone & Dan Fox
+I30|Tompkins Distro (weekly)|2026-12-26|TSP|
+I30|PLG Trash Club (weekly)|2026-12-27|N:Prospect Lefferts Gardens|PLG Trash Club
+I30|Internet & Tech Addicts Anonymous (weekly)|2026-12-26|ITAA208|ITAA
+I31|SoRA Sanctuary Celebration|2026-12-17|SORA|SoRA
+I31|Offline Book Club: Transcription|2026-12-17|SNFL|NYPLBC
+I31|Lt. Love's Boot Camp for Lonely People Like You|2026-12-17|STARR|Lt. Love
+I31|Winter Solstice Lantern Workshop|2026-12-17|CHRYSTIE|Wini & Kyle
+I31|A Zack Double Feature at Zack's|2026-12-20|N:Ridgewood|
+I31|KING LUDD'S REVENGE|2026-12-20|ATA|Rome Neal
+I31|dumb your phone! Screening|2026-12-17|ORB|Get Real Initiative & dumb.co
+I31|PRESS STOP|2026-12-18|CHRYSTIE|
+I31|DIY Mushroom Cultivation Workshop|2026-12-19|LAPLAZA|
+I31|"BRIGHT FIVE" Presentation Party|2026-12-19|PETES|Unplat
+I31|Rally to Ban RSI|2026-12-19|FOLEY|People for a Pause
+I31|The Philosophy of Repair|2026-12-19|CORNER|Corner
+I31|Speak into Soul Open Jam|2026-12-19|WOW|Speak Into Soul
+I31|Collage (and other paste-y things)|2026-12-20|CORNER|Corner
+I31|Art Encounter & Poetic Response|2026-12-20|AFAM|Miranda McGough
+I31|Winter Solstice Ritual + Lantern Procession|2026-12-20|PP|Wini & Kyle
+I31|tending the commons|2026-12-20|N:Lower East Side|
+I31|Cold Moon|2026-12-22|PP|Kyle
+I31|DELETE DAY II|2026-12-27|CHRYSTIE|
+I31|JUNCTION Dance Party|2026-12-29|BOSSANOVA|JUNCTION
+I31|Crown Heights Silent Reading|2027-01-04|N:Crown Heights|
+I31|IHATEMYPHONEILOVEMYPHONE|2027-01-09|PETES|Amalia
+I31|Ludd Club (weekly)|2026-12-27|TSP|LC
+I31|Bike Repair (twice weekly)|2026-12-30|TIMESUP|Time's Up
+I31|EARTH CHXRCH (weekly)|2026-12-20|QUAKER|Church of Stop Shopping
+I31|Druid School (twice weekly)|2026-12-31|PP|
+I31|CDNY English Country Dance & Contra (twice weekly)|2026-12-29|CHURCHVILLAGE|CDNY
+I31|Phone-Free Adelphi (weekly)|2027-01-06|N:Fort Greene|Dan
+I31|Pick Up Pigeons Trash Clean Up (weekly)|2026-12-31|N:Rotating neighborhoods|Pick Up Pigeons
+I31|Crafternoon (weekly)|2026-12-25|SNFL|NYPL
+I31|Phone Free Fridays (weekly)|2026-12-25|MOMI|MoMI, Light Phone & Dan Fox
+I31|Tompkins Distro (weekly)|2026-12-26|TSP|
+I31|PLG Trash Club (weekly)|2026-12-27|N:Prospect Lefferts Gardens|PLG Trash Club
+I31|Internet & Tech Addicts Anonymous (weekly)|2026-12-26|ITAA208|ITAA
 """
 
 def rows():
