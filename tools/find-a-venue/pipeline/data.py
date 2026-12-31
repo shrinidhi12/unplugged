@@ -34,7 +34,8 @@ ISSUES = {
  "I29": ("2026-11-15", "NYC Off Tech — Mid-November Updates (2026)", "nyc-off-tech-mid-november-updates-26"),
  "I30": ("2026-12-01", "NYC Off Tech — DECEMBER (2026)", "nyc-off-tech-december-26"),
  "I31": ("2026-12-17", "NYC Off Tech — Mid-December Updates (2026)", "nyc-off-tech-mid-december-updates-26"),
- # No listings of its own; it only postpones Delete Day II (Dec 27).
+ # No listings of its own. It postpones Delete Day II (Dec 27), so I30 and I31 leave that out.
+ # I31 replaced I30's "Exchanging Ephemera" with PRESS STOP, so both use the new name.
  "I32": ("2026-12-27", "NYC Off Tech — Thank you for a great year! & mini updates", "nyc-off-tech-thank-you-for-a-great-year-mini"),
 }
 
@@ -1188,13 +1189,12 @@ I30|Lt. Love's Boot Camp for Lonely People Like You|2026-12-17|STARR|Lt. Love
 I30|Winter Solstice Lantern Workshop|2026-12-17|N:Bed-Stuy|Wini & Kyle
 I30|A Zack Double Feature at Zack's|2026-12-20|N:Ridgewood|
 I30|dumb your phone! Screening|2026-12-17|ORB|Get Real Initiative & dumb.co
-I30|Exchanging Ephemera Exhibition Opening|2026-12-18|CHRYSTIE|
+I30|PRESS STOP|2026-12-18|CHRYSTIE|
 I30|"BRIGHT FIVE" Presentation Party|2026-12-19|PETES|Unplat
 I30|Speak into Soul Open Jam|2026-12-19|WOW|Speak Into Soul
 I30|Winter Solstice Ritual + Lantern Procession|2026-12-20|PP|Wini & Kyle
 I30|tending the commons|2026-12-20|N:Lower East Side|
 I30|Cold Moon|2026-12-22|PP|Kyle
-I30|DELETE DAY II|2026-12-27|CHRYSTIE|
 I30|Ludd Club (weekly)|2026-12-27|TSP|LC
 I30|EARTH CHXRCH (weekly)|2026-12-20|QUAKER|Church of Stop Shopping
 I30|Druid School (twice weekly)|2026-12-31|PP|
@@ -1224,7 +1224,6 @@ I31|Art Encounter & Poetic Response|2026-12-20|AFAM|Miranda McGough
 I31|Winter Solstice Ritual + Lantern Procession|2026-12-20|PP|Wini & Kyle
 I31|tending the commons|2026-12-20|N:Lower East Side|
 I31|Cold Moon|2026-12-22|PP|Kyle
-I31|DELETE DAY II|2026-12-27|CHRYSTIE|
 I31|JUNCTION Dance Party|2026-12-29|BOSSANOVA|JUNCTION
 I31|Crown Heights Silent Reading|2027-01-04|N:Crown Heights|
 I31|IHATEMYPHONEILOVEMYPHONE|2027-01-09|PETES|Amalia

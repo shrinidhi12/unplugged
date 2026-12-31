@@ -259,29 +259,6 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     -73.9948,
-     40.7165
-    ]
-   },
-   "properties": {
-    "id": "55c-chrystie-st",
-    "name": "55C Chrystie St.",
-    "type": "Arts / community space",
-    "area": "Chinatown, Manhattan",
-    "listings": 11,
-    "issues": 3,
-    "first_issue": "Nov 15, 2026",
-    "latest_issue": "Dec 17, 2026",
-    "latest_event": "DELETE DAY II",
-    "top_host": "Wini & Kyle (tied, 2 hosts)",
-    "recent_events": "Delete day ii; Exchanging Ephemera Exhibition Opening; Press stop; Winter Solstice Lantern Workshop; Info Session for Dan Fox: The First Fully Offline Candidate For President; Prompt Me, Baby!; Ned ludd swap!; Should we freak out?"
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
      -73.933,
      40.711
     ]
@@ -367,6 +344,29 @@
     "latest_event": "IHATEMYPHONEILOVEMYPHONE",
     "top_host": "Unplatform",
     "recent_events": "Ihatemyphoneilovemyphone; BRIGHT FIVE Presentation Party; Phone Free Comedy w/ Dan Fox"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.9948,
+     40.7165
+    ]
+   },
+   "properties": {
+    "id": "55c-chrystie-st",
+    "name": "55C Chrystie St.",
+    "type": "Arts / community space",
+    "area": "Chinatown, Manhattan",
+    "listings": 9,
+    "issues": 3,
+    "first_issue": "Nov 15, 2026",
+    "latest_issue": "Dec 17, 2026",
+    "latest_event": "PRESS STOP",
+    "top_host": "Wini & Kyle (tied, 2 hosts)",
+    "recent_events": "Press stop; Winter Solstice Lantern Workshop; Info Session for Dan Fox: The First Fully Offline Candidate For President; Prompt Me, Baby!; Ned ludd swap!; Should we freak out?"
    }
   },
   {

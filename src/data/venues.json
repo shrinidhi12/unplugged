@@ -1,5 +1,5 @@
 {
- "syncedAt": "2026-12-30",
+ "syncedAt": "2026-12-31",
  "options": {
   "type": [
    "Park / public space",
@@ -447,44 +447,6 @@
    }
   },
   {
-   "id": "55c-chrystie-st",
-   "name": "55C Chrystie St.",
-   "type": "Arts / community space",
-   "address": "55C Chrystie St, Basement, New York, NY 10002",
-   "neighborhood": "Chinatown",
-   "borough": "Manhattan",
-   "indoorOutdoor": "Indoor",
-   "capacity": null,
-   "cost": null,
-   "howToBook": "The people behind NYC Off Tech help run it, so start by asking them.",
-   "contact": null,
-   "food": null,
-   "accessibility": null,
-   "av": null,
-   "notes": "Phone-free basement space that opened in December 2026. The entrance is off the street.",
-   "lastVerified": null,
-   "lat": 40.7165,
-   "lng": -73.9948,
-   "history": {
-    "listings": 11,
-    "issues": 3,
-    "firstIssue": "Nov 15, 2026",
-    "latestIssue": "Dec 17, 2026",
-    "latestEvent": "DELETE DAY II",
-    "topHost": "Wini & Kyle (tied, 2 hosts)",
-    "recentEvents": [
-     "Delete day ii",
-     "Exchanging Ephemera Exhibition Opening",
-     "Press stop",
-     "Winter Solstice Lantern Workshop",
-     "Info Session for Dan Fox: The First Fully Offline Candidate For President",
-     "Prompt Me, Baby!",
-     "Ned ludd swap!",
-     "Should we freak out?"
-    ]
-   }
-  },
-  {
    "id": "boshis-place",
    "name": "boshi's place",
    "type": "Arts / community space",
@@ -625,6 +587,42 @@
      "Ihatemyphoneilovemyphone",
      "BRIGHT FIVE Presentation Party",
      "Phone Free Comedy w/ Dan Fox"
+    ]
+   }
+  },
+  {
+   "id": "55c-chrystie-st",
+   "name": "55C Chrystie St.",
+   "type": "Arts / community space",
+   "address": "55C Chrystie St, Basement, New York, NY 10002",
+   "neighborhood": "Chinatown",
+   "borough": "Manhattan",
+   "indoorOutdoor": "Indoor",
+   "capacity": null,
+   "cost": null,
+   "howToBook": "The people behind NYC Off Tech help run it, so start by asking them.",
+   "contact": null,
+   "food": null,
+   "accessibility": null,
+   "av": null,
+   "notes": "Phone-free basement space that opened in December 2026. The entrance is off the street.",
+   "lastVerified": null,
+   "lat": 40.7165,
+   "lng": -73.9948,
+   "history": {
+    "listings": 9,
+    "issues": 3,
+    "firstIssue": "Nov 15, 2026",
+    "latestIssue": "Dec 17, 2026",
+    "latestEvent": "PRESS STOP",
+    "topHost": "Wini & Kyle (tied, 2 hosts)",
+    "recentEvents": [
+     "Press stop",
+     "Winter Solstice Lantern Workshop",
+     "Info Session for Dan Fox: The First Fully Offline Candidate For President",
+     "Prompt Me, Baby!",
+     "Ned ludd swap!",
+     "Should we freak out?"
     ]
    }
   },
