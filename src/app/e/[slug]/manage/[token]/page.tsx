@@ -107,6 +107,18 @@ export default async function ManagePage({ params, searchParams }: Props) {
         <ShareLink url={share} />
       </section>
 
+      {!canceled && (
+        <section className="card mb-8 p-5">
+          <h2 className="text-sm font-semibold">Host tips</h2>
+          <p className="mt-1 text-sm text-ink-soft">
+            This platform doesn&apos;t send any reminders automatically. As guests
+            RSVP, we recommend sending at least one reminder email the day before
+            your event with detailed logistics. If hosting a public event, BCC to
+            protect guest privacy.
+          </p>
+        </section>
+      )}
+
       <section className="mb-8">
         <div className="mb-3 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2">
           <h2 className="font-display text-xl">

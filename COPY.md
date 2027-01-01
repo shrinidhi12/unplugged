@@ -175,6 +175,11 @@ _Source: `src/app/e/[slug]/manage/[token]/page.tsx`, `src/components/ShareLink.t
 - **Copy button:** Copy
 - **Copy button (after click):** Copied!
 
+**Host tips** _(hidden once the event is canceled)_:
+
+- **Heading:** Host tips
+- **Body:** This platform doesn't send any reminders automatically. As guests RSVP, we recommend sending at least one reminder email the day before your event with detailed logistics. If hosting a public event, BCC to protect guest privacy.
+
 **Guest list:**
 
 - **Headcount heading:** {number} coming
